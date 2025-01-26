@@ -148,8 +148,9 @@ The purpose of this task is to get more familiar with what an API is. This will 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Meeting|All|1.5h| 
+|repo and wiki setup|Alireza|0.5h| 
+|writing overview|Fatemeh|1h| 
+|writing main concepts and relations|Ailyah|1h| 
+|API Uses|Santosh|1h| 
+|Related Work|Alireza|1h|
