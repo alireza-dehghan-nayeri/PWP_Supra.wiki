@@ -99,6 +99,9 @@ A recipe consists of ingredients and nutritional information. The category inclu
 
 A meal consists of one or more foods and a serving time. Meals can be part of a meal plan, where each meal plan specifies a duration and belongs to a specific user.
 
+![image](https://github.com/user-attachments/assets/9565e667-be82-4dc1-8a2e-80dbd7bfe645)
+
+
 ---
 
 ## API uses
