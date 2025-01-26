@@ -95,7 +95,9 @@ This section is important because it outlines the concepts that you will later i
 
 The API allows users to access foods and recipes, add new food recipes, and retrieve their ingredients and nutritional information. The system stores all available foods along with their recipes. Each food entry specifies a name, a list of recipes (as each food can have multiple different recipes), a category, a creator, a description, and an ID.
 
-A recipe consists of ingredients and nutritional information. The category includes a name and a description, with each category indicating a type of food, such as gluten-free or vegan. A meal consists of one or more foods and a serving time. Meals can be part of a meal plan, where each meal plan specifies a duration and belongs to a specific user.
+A recipe consists of ingredients and nutritional information. The category includes a name and a description, with each category indicating a type of food, such as gluten-free or vegan.
+
+A meal consists of one or more foods and a serving time. Meals can be part of a meal plan, where each meal plan specifies a duration and belongs to a specific user.
 
 ---
 
