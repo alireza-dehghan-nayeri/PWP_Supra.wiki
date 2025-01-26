@@ -150,6 +150,11 @@ The Food Recipe Web API would be implemented as a CRUD RESTful API. A CRUD REST 
 
 An example of an API offering similar functionality to ours is the [FatSecret Platform API](https://platform.fatsecret.com/docs/guides).
 
+The FatSecret Platform API is an interface that provides access to a comprehensive database of food, recipes, and nutritional information. It allows developers to search for food items and recipes and retrieve their nutritional data and ingredients. The main endpoints of the API include resources for managing food, recipes, and nutritional logs, which support operations such as creating, updating, deleting, and retrieving foods and recipes.
+
+An example client that uses the FatSecret Platform API is MyFitnessPal, which utilizes the API to enable users to record meals and monitor calorie intake. In addition, users can search for recipes based on ingredients or dietary goals.
+
+Based on the functionalities, this API can be considered a CRUD REST API. It supports Create, Read, Update, and Delete operations through standard HTTP methods (GET, POST, PUT, DELETE). The API does not use remote procedure calls, so it is not an RPC API. 
 
 ---
 
