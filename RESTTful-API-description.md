@@ -127,11 +127,8 @@ A mobile application would serve as a client for the Food Recipe API, allowing u
 Additionally, each user can contribute by adding new recipes that are accessible to all users. These recipes are labeled with the creator's name. This application helps users decide what to cook for a meal based on the ingredients they already have at home. It could be particularly useful for students and junior cooks.
 
 Examples of services that this API could provide include a fitness meal planning platform for people and fitness enthusiasts who focus on health and plan their meals and diet. For instance, a fitness meal planner application would offer a comprehensive database of recipes and their nutritional information, tailored to users' dietary preferences and goals. This application would allow users to search for recipes based on ingredients or filter them by category, type, or nutritional information limitations, such as calorie limits.
-
 By selecting a recipe, users can view its nutritional information, required ingredients, and step-by-step instructions for preparation.
-
 Connecting recipes to user profiles would enable personalized meal planning based on individual fitness goals.
-
 Additionally, users can monitor their total nutritional intake through a dashboard by logging the meals they consume and retrieving recipe data.
 
 ## Related work
