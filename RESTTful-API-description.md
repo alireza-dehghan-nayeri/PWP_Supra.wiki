@@ -95,11 +95,13 @@ This section is important because it outlines the concepts that you will later i
 
 The API allows users to access foods and recipes, add new food recipes, and retrieve their ingredients and nutritional information.
 
-Authentication is used to identify whether a user has permission to edit or delete an existing food or recipe. The system stores all available foods along with their recipes. Each food entry includes a name, a list of recipes (as each food can have multiple recipes), a category, a creator, a description, and an ID.
+Authentication ensures that users have the appropriate permissions to edit or delete an existing food or recipe. The system stores all available foods along with their recipes. Each food entry includes a name, a list of recipes (as each food can have multiple recipes), a category, a creator, a description, and an ID.
 
-A recipe consists of multiple ingredients and associated nutritional information. Each ingredient includes attributes such as name, unit, and ID. Nutritional information includes attributes like ID, recipe ID, calories, fat, and protein.
+A recipe consists of multiple ingredients and associated nutritional information. Each ingredient has attributes such as name, unit, and ID. Nutritional information includes attributes like ID, recipe ID, calories, fat, and protein.
 
-A meal consists of one or more foods and a serving time (e.g., breakfast, lunch, or dinner). Meals can be part of a meal plan, where each meal plan specifies a duration and is associated with a specific user.
+The category includes a name and a description, with each category specifying a type of food, such as gluten-free or vegan.
+
+A meal consists of one or more foods and a serving time (e.g., breakfast, lunch, or dinner). Meals can be part of a meal plan, with each meal plan specifying a duration and being associated with a specific user.
 
 ![image](https://github.com/user-attachments/assets/9565e667-be82-4dc1-8a2e-80dbd7bfe645)
 
