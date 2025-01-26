@@ -148,6 +148,9 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 The Food Recipe Web API would be implemented as a CRUD RESTful API. A CRUD REST API is a widely adopted design pattern for building web services. This API provides a means to create, read, update, and delete recipes, ingredients, and nutritional information using HTTP methods (POST, GET, PUT, and DELETE). The API facilitates efficient storage, retrieval, modification, and deletion of recipe-related data. This type of API is essential for managing recipes, ingredients, and their nutritional details.
 
+An example of an API offering similar functionality to ours is the FatSecret Platform API.
+
+
 ---
 
 
