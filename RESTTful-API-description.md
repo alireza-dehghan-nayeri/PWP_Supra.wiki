@@ -60,8 +60,11 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+The food recipe Web API provides functionalities for users to manage foods and their recipes. Users can add new foods or create new recipes for existing foods, and all of them are publicly accessible. They can also delete or modify recipes and foods, but only those they have personally added.
 
+Recipes can be searched by name or ingredients. They can also be sorted based on nutritional values, such as calories. Another functionality of this API allows users to filter food recipes based on categories (for example, gluten-free). Generally, users can access foods and their recipes through various sorting, filtering, and searching options.
+
+This API could exist as part of a fitness meal planning and nutrition monitoring platform. Such a platform could use this service to set up meal planners and provide analytics of users’ nutrition and the nutritional value of their meals through a dashboard. In this service, the food recipe API is responsible for managing foods, their recipes, and the nutritional values of meals based on their ingredients.
 ---
 
 
