@@ -78,13 +78,36 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 ---
 ### **_Food Table_**
 
-__Represents different types of food items that serve as the base category for recipes. Each food entry represents a general food type, under which multiple recipes can be created.__
+Represents different types of food items that serve as the base category for recipes. Each food entry represents a general food type, under which multiple recipes can be created.
 
-__Each entry in this table contains an ID, a name, a short description, and an optional image. The ID is the primary key of this table and, therefore, it won't accept any null or duplicate values. The name represents the unique name of the food item. The description provides additional details about the food, such as its characteristics or locality. The image URL allows storing a picture related to the food, which can be used in recipe displays.__
+Each entry in this table contains an ID, a name, a short description, and an optional image. The ID is the primary key of this table and, therefore, it won't accept any null or duplicate values. The name represents the unique name of the food item. The description provides additional details about the food, such as its characteristics or locality. The image URL allows storing a picture related to the food, which can be used in recipe displays.
 
-__This table is related to the Recipe Table through a one-to-many relationship. One food item can have multiple recipes, but each recipe belongs to only one food item.__
+This table is related to the Recipe Table through a one-to-many relationship. One food item can have multiple recipes, but each recipe belongs to only one food item.
 
-:pencil2: *The table can have the following structure*
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|food_id|integer|>= 0|the unique identifier for each food item|unique, not null|Primary Key| 
+|name|string(64)|-|the name of the food item|unique, not null|-| 
+|description|string(255)|-|additional details about the food item|nullable|-| 
+|image_url|string(255)|-|link to an image of the food item|nullable|-| 
+
+### **_Recipe Table_**
+
+The recipe table represents recipes, each containing detailed instructions on how to prepare a specific dish. Each recipe belongs to a specific food item and may include multiple ingredients, categories, and nutritional information.
+
+Each recipe includes an id, food_id, instruction, preparation time, cooking time, and servings. The food_id field links the recipe to a specific food item.
+
+Additionally, each recipe has a many-to-many relationship with ingredients (through the `recipe_ingredient` junction table) and a many-to-many relationship with categories (through the `recipe_category` junction table).
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|recipe_id|integer||||| 
+|food_id|integer||||| 
+|instruction|text||||| 
+|prep_time|integer|>= 0||||
+|cook_time|integer|>= 0|||| 
+|servings|integer|> 0||||  
+
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
