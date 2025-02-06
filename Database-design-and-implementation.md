@@ -168,7 +168,11 @@ Totally, there are two junction tables to handle many-to-many relationships in t
 |recipe_id|integer|>= 0||not null|Primary Key, Foreign Key (recipe.id)| 
 |category_id|integer|>= 0||not null|Primary Key, Foreign Key (category.id)| 
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
+
+### **_Diagram_**
+
+<img width="963" alt="Screenshot 2025-02-05 at 7 40 25 PM" src="https://github.com/user-attachments/assets/0abd1442-a579-42b4-8f9a-b075cd996f21" />
+
 
 ---
 
