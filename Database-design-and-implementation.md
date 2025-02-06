@@ -86,8 +86,8 @@ This table is related to the Recipe Table through a one-to-many relationship. On
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|food_id|integer|>= 0|the unique identifier for each food item|unique, not null|Primary Key| 
-|name|string(64)|-|the name of the food item|unique, not null|-| 
+|food_id|integer|>= 0||unique, not null|Primary Key| 
+|name|string(64)|-||unique, not null|-| 
 |description|string(255)|-|additional details about the food item|nullable|-| 
 |image_url|string(255)|-|link to an image of the food item|nullable|-| 
 
@@ -101,7 +101,7 @@ Additionally, each recipe has a many-to-many relationship with ingredients (thro
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|recipe_id|integer|>= 0|the unique identifier for each recipe|unique, not null|Primary Key| 
+|recipe_id|integer|>= 0||unique, not null|Primary Key| 
 |food_id|integer|>= 0|the food item to which the recipe belongs|not null|Foreign Key (food.id)| 
 |instruction|text|-|the step-by-step guide to preparing the recipe|not null|-| 
 |prep_time|integer|>= 0|the time required for preparation (in minutes)|not null|-|
@@ -116,8 +116,8 @@ The ingredient table is connected to the recipe table through the `recipe_ingred
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|ingredient_id|integer|>= 0|the unique identifier for each ingredient|unique, not null|Primary Key| 
-|name|string(64)|-|the name of the ingredient|unique, not null|-| 
+|ingredient_id|integer|>= 0||unique, not null|Primary Key| 
+|name|string(64)|-||unique, not null|-| 
 |image_url|string(255)|-|link to an image of the ingredient|nullable|-| 
 
 ### **_Category Table_**
@@ -130,8 +130,8 @@ Recipes are linked to categories through the `recipe_category` junction table, f
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|category_id|integer|>= 0|the unique identifier for each category|unique, not null|Primary Key| 
-|name|string(64)|-|the name of the category|unique, not null|-| 
+|category_id|integer|>= 0||unique, not null|Primary Key| 
+|name|string(64)|-||unique, not null|-| 
 |description|string(255)|-|additional details about the category|nullable|-| 
 
 ### **_Nutritional Info Table_**
@@ -142,9 +142,9 @@ This table helps users understand the dietary value of a recipe, allowing them t
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|nutritional_info_id|integer|>= 0|the unique identifier for each nutritional record|unique, not null|Primary Key| 
+|nutritional_info_id|integer|>= 0||unique, not null|Primary Key| 
 |recipe_id|integer|>= 0|the recipe to which the nutritional information belongs|unique, not null|Foreign Key (recipe.id)| 
-|calories|integer|>= 0|the total calorie content of the recipe|not null|-| 
+|calories|integer|>= 0||not null|-| 
 |protein|float|>= 0|the total protein content in grams|not null|-| 
 |carbs|float|>= 0|the total carbohydrate content in grams|not null|-| 
 |fat|float|>= 0|the total fat content in grams|not null|-| 
@@ -156,17 +156,17 @@ Totally, there are two junction tables to handle many-to-many relationships in t
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|recipe_id|integer|>= 0|the recipe that uses the ingredient|not null|Primary Key, Foreign Key (recipe.id)| 
-|ingredient_id|integer|>= 0|the ingredient used in the recipe|not null|Primary Key, Foreign Key (ingredient.id)| 
-|quantity|float|> 0|the amount of the ingredient required for the recipe|not null|-| 
-|unit|string(64)|-|the measurement unit of the ingredient|nullable, default = "piece"|-| 
+|recipe_id|integer|>= 0||not null|Primary Key, Foreign Key (recipe.id)| 
+|ingredient_id|integer|>= 0||not null|Primary Key, Foreign Key (ingredient.id)| 
+|quantity|float|> 0||not null|-| 
+|unit|string(64)|-||nullable, default = "piece"|-| 
 
 2. **recipe_category** junction table: Handles the relationship between recipes and categories.
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|recipe_id|integer|>= 0|the recipe assigned to a category|not null|Primary Key, Foreign Key (recipe.id)| 
-|category_id|integer|>= 0|the category to which the recipe belongs|not null|Primary Key, Foreign Key (category.id)| 
+|recipe_id|integer|>= 0||not null|Primary Key, Foreign Key (recipe.id)| 
+|category_id|integer|>= 0||not null|Primary Key, Foreign Key (category.id)| 
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
