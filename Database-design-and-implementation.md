@@ -80,7 +80,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 Represents different types of food items that serve as the base category for recipes. Each food entry represents a general food type, under which multiple recipes can be created.
 
-Each entry in this table contains an ID, a name, a short description, and an optional image. The ID is the primary key of this table and, therefore, it won't accept any null or duplicate values. The name represents the unique name of the food item. The description provides additional details about the food, such as its characteristics or locality. The image URL allows storing a picture related to the food, which can be used in recipe displays.
+Each entry in this table contains an ID, a name, a short description, and an optional image. The ID is the primary key of this table and, therefore, it won't accept any null or duplicate values. The name represents the unique name of the food item. The description provides additional details about the food, such as its characteristics and region of origin. The image URL allows storing a picture related to the food, which can be used in recipe displays.
 
 This table is related to the Recipe Table through a one-to-many relationship. One food item can have multiple recipes, but each recipe belongs to only one food item.
 
@@ -101,12 +101,24 @@ Additionally, each recipe has a many-to-many relationship with ingredients (thro
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|recipe_id|integer|-|the unique identifier for each recipe|unique, not null|Primary Key| 
-|food_id|integer|-|the food item to which the recipe belongs|not null|Foreign Key (food.id)| 
+|recipe_id|integer|>= 0|the unique identifier for each recipe|unique, not null|Primary Key| 
+|food_id|integer|>= 0|the food item to which the recipe belongs|not null|Foreign Key (food.id)| 
 |instruction|text|-|the step-by-step guide to preparing the recipe|not null|-| 
 |prep_time|integer|>= 0|the time required for preparation (in minutes)|not null|-|
 |cook_time|integer|>= 0|the time required for cooking (in minutes)|not null|-| 
 |servings|integer|> 0|the number of servings the recipe yields|not null|-|  
+
+### **_Ingredient Table_**
+
+The ingredient table represents all individual ingredients that can be used in different recipes. Each ingredient has a unique name and an optional image URL to provide a visual reference.
+
+The ingredient table is connected to the recipe table through the `recipe_ingredient` junction table, forming a many-to-many relationship. This allows each recipe to include multiple ingredients while ensuring that ingredients are organized efficiently. This table helps maintain a standardized set of ingredients, preventing duplicate or inconsistent names in recipes.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|ingredient_id|integer|>= 0|the unique identifier for each ingredient|unique, not null|Primary Key| 
+|name|string(64)|-|the name of the ingredient|unique, not null|-| 
+|image_url|string(255)|-|the link to an image of the ingredient|nullable|-| 
 
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
