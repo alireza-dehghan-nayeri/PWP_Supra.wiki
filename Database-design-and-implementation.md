@@ -93,7 +93,7 @@ This table is related to the Recipe Table through a one-to-many relationship. On
 
 ### **_Recipe Table_**
 
-The recipe table represents recipes, each containing detailed instructions on how to prepare a specific dish. Each recipe belongs to a specific food item and may include multiple ingredients, categories, and nutritional information.
+Represents recipes, each containing detailed instructions on how to prepare a specific dish. Each recipe belongs to a specific food item and may include multiple ingredients, categories, and nutritional information.
 
 Each recipe includes an id, food_id, instruction, preparation time, cooking time, and servings. The food_id field links the recipe to a specific food item.
 
@@ -110,7 +110,7 @@ Additionally, each recipe has a many-to-many relationship with ingredients (thro
 
 ### **_Ingredient Table_**
 
-The ingredient table represents all individual ingredients that can be used in different recipes. Each ingredient has a unique name and an optional image URL to provide a visual reference.
+Represents all individual ingredients that can be used in different recipes. Each ingredient has a unique name and an optional image URL to provide a visual reference.
 
 The ingredient table is connected to the recipe table through the `recipe_ingredient` junction table, forming a many-to-many relationship. This allows each recipe to include multiple ingredients while ensuring that ingredients are organized efficiently. This table helps maintain a standardized set of ingredients, preventing duplicate or inconsistent names in recipes.
 
@@ -122,18 +122,51 @@ The ingredient table is connected to the recipe table through the `recipe_ingred
 
 ### **_Category Table_**
 
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|category_id|integer|>= 0|the unique identifier for each category|unique, not null|Primary Key| 
-|name|string(64)|-|the name of the category|not null|-| 
-|description|string(255)|-|additional details about the category|nullable|-| 
+Represents different tags and classifications for recipes. Categories help organize recipes based on characteristics such as meal type, dietary preference, or cooking method. For instance, a recipe can belong to categories like "Breakfast," "Vegetarian," or "Quick & Easy."
+
+Each category has a unique name that indicates the type of classification, along with an optional description that provides additional details about the category's purpose.
+
+Recipes are linked to categories through the `recipe_category` junction table, forming a many-to-many relationship. This means that one category can include many recipes, and, on the other hand, one recipe can belong to multiple categories.
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+|category_id|integer|>= 0|the unique identifier for each category|unique, not null|Primary Key| 
+|name|string(64)|-|the name of the category|unique, not null|-| 
+|description|string(255)|-|additional details about the category|nullable|-| 
+
+### **_Nutritional Info Table_**
+
+Represents the nutritional values of a recipe, including calories, protein, carbohydrates, and fat content. Each recipe has one nutritional record that shows its nutritional details, creating a one-to-one relationship. This means each nutritional record is linked to only one recipe and can't be shared with others.
+
+This table helps users understand the dietary value of a recipe, allowing them to make informed food choices.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|nutritional_info_id|integer|>= 0|the unique identifier for each nutritional record|unique, not null|Primary Key| 
+|recipe_id|integer|>= 0|the recipe to which the nutritional information belongs|unique, not null|Foreign Key (recipe.id)| 
+|calories|integer|>= 0|the total calorie content of the recipe|not null|-| 
+|protein|float|>= 0|the total protein content in grams|not null|-| 
+|carbs|float|>= 0|the total carbohydrate content in grams|not null|-| 
+|fat|float|>= 0|the total fat content in grams|not null|-| 
+
+
+Totally, there are two junction tables to handle many-to-many relationships in the database:  
+
+1. **recipe_ingredient** junction table: Handles the relationship between recipes and ingredients. Additionally, this table stores the quantity of each ingredient required for a specific recipe, along with its measurement unit.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|recipe_id|integer|>= 0|the recipe that uses the ingredient|not null|Primary Key, Foreign Key (recipe.id)| 
+|ingredient_id|integer|>= 0|the ingredient used in the recipe|not null|Primary Key, Foreign Key (ingredient.id)| 
+|quantity|float|> 0|the amount of the ingredient required for the recipe|not null|-| 
+|unit|string(64)|-|the measurement unit of the ingredient|nullable, default = "piece"|-| 
+
+2. **recipe_category** junction table: Handles the relationship between recipes and categories.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|recipe_id|integer|>= 0|the recipe assigned to a category|not null|Primary Key, Foreign Key (recipe.id)| 
+|category_id|integer|>= 0|the category to which the recipe belongs|not null|Primary Key, Foreign Key (category.id)| 
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
