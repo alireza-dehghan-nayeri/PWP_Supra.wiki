@@ -118,8 +118,15 @@ The ingredient table is connected to the recipe table through the `recipe_ingred
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |ingredient_id|integer|>= 0|the unique identifier for each ingredient|unique, not null|Primary Key| 
 |name|string(64)|-|the name of the ingredient|unique, not null|-| 
-|image_url|string(255)|-|the link to an image of the ingredient|nullable|-| 
+|image_url|string(255)|-|link to an image of the ingredient|nullable|-| 
 
+### **_Category Table_**
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|category_id|integer|>= 0|the unique identifier for each category|unique, not null|Primary Key| 
+|name|string(64)|-|the name of the category|not null|-| 
+|description|string(255)|-|additional details about the category|nullable|-| 
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
