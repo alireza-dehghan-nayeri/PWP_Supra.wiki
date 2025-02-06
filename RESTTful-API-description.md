@@ -103,7 +103,7 @@ The category includes a name and a description, with each category specifying a 
 
 A meal consists of one or more foods and a serving time (e.g., breakfast, lunch, or dinner). Meals can be part of a meal plan, with each meal plan specifying a duration and being associated with a specific user.
 
-![image](https://github.com/user-attachments/assets/9565e667-be82-4dc1-8a2e-80dbd7bfe645)
+![image](https://github.com/user-attachments/assets/560b316a-155a-493d-82b0-08343915966d)
 
 
 ---
