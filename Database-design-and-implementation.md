@@ -101,12 +101,12 @@ Additionally, each recipe has a many-to-many relationship with ingredients (thro
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|recipe_id|integer||||| 
-|food_id|integer||||| 
-|instruction|text||||| 
-|prep_time|integer|>= 0||||
-|cook_time|integer|>= 0|||| 
-|servings|integer|> 0||||  
+|recipe_id|integer|-|the unique identifier for each recipe|unique, not null|Primary Key| 
+|food_id|integer|-|the food item to which the recipe belongs|not null|Foreign Key (food.id)| 
+|instruction|text|-|the step-by-step guide to preparing the recipe|not null|-| 
+|prep_time|integer|>= 0|the time required for preparation (in minutes)|not null|-|
+|cook_time|integer|>= 0|the time required for cooking (in minutes)|not null|-| 
+|servings|integer|> 0|the number of servings the recipe yields|not null|-|  
 
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
