@@ -171,7 +171,8 @@ Totally, there are two junction tables to handle many-to-many relationships in t
 
 ### **_Diagram_**
 
-<img width="963" alt="Screenshot 2025-02-05 at 7 40 25 PM" src="https://github.com/user-attachments/assets/0abd1442-a579-42b4-8f9a-b075cd996f21" />
+![pwp db](https://github.com/user-attachments/assets/928f6284-e580-43d4-a41c-1440d3de755a)
+
 
 
 ---
