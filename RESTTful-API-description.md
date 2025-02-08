@@ -154,7 +154,12 @@ The [FatSecret Platform API](https://platform.fatsecret.com/docs/guides) is an i
 
 An example client that uses the FatSecret Platform API is [MyFitnessPal](https://www.myfitnesspal.com), which utilizes the API to enable users to record meals and monitor calorie intake. In addition, users can search for recipes based on ingredients or dietary goals.
 
-Based on the functionalities, this API can be considered a CRUD REST API. It supports Create, Read, Update, and Delete operations through standard HTTP methods (GET, POST, PUT, DELETE). The API does not use remote procedure calls, so it is not an RPC API. 
+Based on the functionalities, this API can be considered a CRUD REST API. It supports Create, Read, Update, and Delete operations through standard HTTP methods (GET, POST, PUT, DELETE):
+
+* [Food Categories: Get All](https://platform.fatsecret.com/docs/v2/food_categories.get): This is a utility method, returning the full list of all food categories. &rarr; **GET** `https://platform.fatsecret.com/rest/food-categories/v2`
+* [Profile - Foods: Create](https://platform.fatsecret.com/docs/v2/food.create): Creates a food for the user according to the parameters specified. &rarr; **POST** `https://platform.fatsecret.com/rest/food/v2`
+* [Profile - Saved Meals: Edit Meal By ID](https://platform.fatsecret.com/docs/v1/saved_meal.edit): Records a change to a user's saved meal. &rarr; **PUT** `https://platform.fatsecret.com/rest/saved-meals/v1`
+* [Profile - Recipes: Delete Favorite](https://platform.fatsecret.com/docs/v1/recipe.delete_favorite): Deletes the specified recipe from the user's favorite. &rarr; **DELETE** `https://platform.fatsecret.com/rest/recipe/favorites/v1`
 
 ---
 
