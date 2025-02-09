@@ -171,8 +171,11 @@ P.S. : Actually, in the following parts, the API documentation is unclear:
 
 - Additionally, there are no examples of error responses. The information provided on potential error responses is limited.
 ---
+## AI Disclaimer
 
+For the first deliverable of the PWP course, we mainly use AI for correcting texts and generating markdown text. We also get help from AI to find the related work.
 
+---
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
