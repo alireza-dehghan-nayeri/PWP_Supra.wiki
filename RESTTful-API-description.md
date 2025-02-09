@@ -161,6 +161,13 @@ Based on the functionalities, this API can be considered a CRUD REST API. It sup
 * [Profile - Saved Meals: Edit Meal By ID](https://platform.fatsecret.com/docs/v1/saved_meal.edit): Records a change to a user's saved meal. &rarr; **PUT** `https://platform.fatsecret.com/rest/saved-meals/v1`
 * [Profile - Recipes: Delete Favorite](https://platform.fatsecret.com/docs/v1/recipe.delete_favorite): Deletes the specified recipe from the user's favorite. &rarr; **DELETE** `https://platform.fatsecret.com/rest/recipe/favorites/v1`
 
+P.S. : Actually, in the following parts, the API documentation is unclear:
+
+- The request parameters could be explained more clearly. While common parameters are listed, their descriptions are sparse. Including comprehensive explanations, expected data types, and example values for each parameter would help prevent potential misinterpretations.
+
+- There is no sample request payload included. More detailed, real-world scenarios demonstrating the request and response cycles would be beneficial. This should include sample payloads for various endpoints and typical use cases.
+
+- Additionally, there are no examples of error responses. The information provided on potential error responses is limited.
 ---
 
 
