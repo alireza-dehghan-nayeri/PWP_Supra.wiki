@@ -159,7 +159,7 @@ Totally, there are two junction tables to handle many-to-many relationships in t
 |recipe_id|integer|>= 0||not null|Primary Key, Foreign Key (recipe.id)| 
 |ingredient_id|integer|>= 0||not null|Primary Key, Foreign Key (ingredient.id)| 
 |quantity|float|> 0||not null|-| 
-|unit|string(64)|-||nullable, default = "piece"|-| 
+|unit|string(64)|-||not null, default = "piece"|-| 
 
 2. **recipe_category** junction table: Handles the relationship between recipes and categories.
 
