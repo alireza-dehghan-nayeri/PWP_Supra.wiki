@@ -152,7 +152,9 @@ An example of an API offering similar functionality to ours is the [FatSecret Pl
 
 The [FatSecret Platform API](https://platform.fatsecret.com/docs/guides) is an interface that provides access to a comprehensive database of food, recipes, and nutritional information. It allows developers to search for food items and recipes and retrieve their nutritional data and ingredients. The main endpoints of the API include resources for managing food, recipes, and nutritional logs, which support operations such as creating, updating, deleting, and retrieving foods and recipes.
 
-An example client that uses the FatSecret Platform API is [MyFitnessPal](https://www.myfitnesspal.com), which utilizes the API to enable users to record meals and monitor calorie intake. In addition, users can search for recipes based on ingredients or dietary goals.
+An example client that uses the FatSecret Platform API is the [FatSecret App](https://www.fatsecret.com/). This app's digital health solutions help people achieve their weight loss goals, find accurate nutrition information, and power global health apps. Through these, it positively impacts the weight and health journeys of millions of lives around the world.
+
+In the Nutrition API section of the [main page](https://www.fatsecret.com/#fatsecret-platform) of this app, it is mentioned that the API used is FatSecret.
 
 Based on the functionalities, this API can be considered a CRUD REST API. It supports Create, Read, Update, and Delete operations through standard HTTP methods (GET, POST, PUT, DELETE):
 
