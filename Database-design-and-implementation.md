@@ -210,7 +210,10 @@ Totally, there are two junction tables to handle many-to-many relationships in t
 :pencil2: *You do not need to write anything in this section, just complete the implementation.*
 
 ---
+## AI Disclaimer
+For the second deliverable of the PWP course, we mainly use AI for correcting texts and generating markdown text(readme and wiki).
 
+---
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
