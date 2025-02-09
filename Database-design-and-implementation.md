@@ -214,8 +214,8 @@ Totally, there are two junction tables to handle many-to-many relationships in t
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Meeting|all|1h| 
+|Wiki|Fatemeh|2h| 
+|Implementation| Ailyah |2h| 
+|Readme|Santosh, Alireza|1h| 
+|Diagram|Alireza|30min| 
