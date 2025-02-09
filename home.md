@@ -1,9 +1,9 @@
 |**Programmable Web Project** <br/>   *Spring 2025*||
 |:--------------------------------------: |:----| 
 |**Group Number**|     |                        
-|**Project title** |    |                       
-|Author 1 name|         |                 
-|Author 2 name|         |                
-|Author 3 name|         |                   
-|Author 4 name|         |                               
+|**Project title** |  Food Recipe Manager  |                       
+|Author 1 name|     Alireza Dehghan Nayeri    |                 
+|Author 2 name|     Fatemeh Soufian Khkestar    |                
+|Author 3 name|     Ailyah Christopher    |                   
+|Author 4 name|     Santosh Rokaya    |                               
 |Evaluation mode |      |                   
