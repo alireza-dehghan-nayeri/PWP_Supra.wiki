@@ -34,7 +34,7 @@ You can get a maximum of 20 points after completing this section. More detailed 
 
 ---
 
-# RESTful API implementation
+## RESTful API implementation
 
 ## List of implemented resources
 
@@ -51,7 +51,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 </details>
 
 ---
-: pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
+:pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
