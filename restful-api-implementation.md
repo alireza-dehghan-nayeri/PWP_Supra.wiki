@@ -245,17 +245,15 @@ Write a short rationale of how URL converters are used, including your thoughts 
 </details>
 
 ---
-
-:pencil2: *Write your text here*
-| **Converter**                        | **File**               | **Used In URL**                                                   | **Converts To**                        | **Returns** |
-|--------------------------------------|-----------------------|------------------------------------------------------------------|-----------------------------------------|-------------|
-| **Category (CategoryConverter)**     | `category.py`         | `/api/categories/<category:category_id>/`                        | Converts category ID **to int**        | `category_id` |
-| **Food (FoodConverter)**             | `food.py`             | `/api/foods/<food:food_id>/`                                     | Converts food ID **to int**            | `food_id` |
-| **Ingredient (IngredientConverter)** | `ingredient.py`       | `/api/ingredients/<ingredient:ingredient_id>/`                   | Converts ingredient ID **to int**      | `ingredient_id` |
-| **NutritionalInfo (NutritionalInfoConverter)** | `nutritional_info.py` | `/api/nutritional-info/<nutritional_info:nutritional_info_id>/`  | Converts nutritional info ID **to int** | `nutritional_info_id` |
-| **Recipe (RecipeConverter)**         | `recipe.py`           | `/api/recipes/<recipe:recipe_id>/`                               | Converts recipe ID **to int**          | `recipe_id` |
-| **Recipe (IngredientConverter)**     | `recipe.py`           | `/api/recipes/<recipe:recipe_id>/ingredients/<ingredient:ingredient_id>/` | Fetches **Ingredient object** | `Ingredient` |
-| **Recipe (CategoryConverter)**       | `recipe.py`           | `/api/categories/<category:category_id>/`                        | Fetches **Category object** | `Category` |
+| **Converter**                        | **File**               | **Used In URL**                                                   | **Converts To**                        | **Returns** | **Reason for Choice** |
+|--------------------------------------|-----------------------|------------------------------------------------------------------|-----------------------------------------|-------------|--------------------------------------------|
+| **CategoryConverter**                 | `category.py`         | `/api/categories/<category:category_id>/`                        | Converts category ID **to int**        | `category_id` | Ensures category ID is always valid <br> and prevents incorrect data from reaching the logic |
+| **FoodConverter**                     | `food.py`             | `/api/foods/<food:food_id>/`                                     | Converts food ID **to int**            | `food_id` | Ensures valid food ID and prevents <br> errors in food-related operations |
+| **IngredientConverter**                | `ingredient.py`       | `/api/ingredients/<ingredient:ingredient_id>/`                   | Converts ingredient ID **to int**      | `ingredient_id` | Standardizes ingredient ID validation <br> and ensures API receives only valid IDs |
+| **NutritionalInfoConverter**           | `nutritional_info.py` | `/api/nutritional-info/<nutritional_info_id>/`  | Converts nutritional info ID **to int** | `nutritional_info_id` | Prevents invalid nutritional info IDs <br> from reaching the database |
+| **RecipeConverter**                    | `recipe.py`           | `/api/recipes/<recipe:recipe_id>/`                               | Converts recipe ID **to int**          | `recipe_id` | Ensures recipe ID is always an integer <br> and prevents incorrect URL parameters |
+| **Recipe (IngredientConverter)**       | `recipe.py`           | `/api/recipes/<recipe:recipe_id>/ingredients/<ingredient:ingredient_id>/` | Fetches **Ingredient object** | `Ingredient` | Retrieves the full **Ingredient object** <br> before processing to avoid redundant queries |
+| **Recipe (CategoryConverter)**         | `recipe.py`           | `/api/recipes/<recipe:recipe_id>/category/<category:category_id>/` | Fetches **Category object** | `Category` | Ensures that recipes are assigned to <br> valid categories before processing |
 
 
 ---
