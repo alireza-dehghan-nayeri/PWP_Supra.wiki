@@ -342,7 +342,102 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
+# 📌 Caching Strategy Overview  
+
+To improve **API performance and reduce database load**, we implement **class-level caching** for all `GET` requests and use **automatic cache clearing** for data-modifying operations (`POST`, `PUT`, `DELETE`).  
+
+This document outlines the **caching mechanisms**, **strategies per resource**, and how we **invalidate cache** to ensure data consistency.
+
+---
+
+## **🔹 Class‑Level Caching**  
+We use a **class-level decorator** (`@class_cache`) to **cache all GET responses** efficiently.  
+
+### **🛠️ How It Works:**  
+- **Caching Key:**  
+  - The **full request path** is used as the cache key.  
+  - This ensures different URL parameters (like query strings) result in **distinct cached responses**.  
+- **Cache Timeout:**  
+  - **86400 seconds (24 hours)** – chosen because our **data rarely changes**.  
+  - This long duration **reduces repeated database calls** while ensuring performance.  
+
+---
+
+## **🔹 Manual Cache Clearing**  
+To **ensure fresh data**, cache invalidation is automatically triggered for all **data-modifying operations** (`POST`, `PUT`, `DELETE`).  
+
+- **`auto_clear_cache` Decorator** – Clears the cache immediately when an update occurs.  
+- **Targeted Cache Clearing** (Used in some cases like the **Ingredient API**) – Prevents unnecessary cache resets for unrelated resources.  
+
+---
+
+# 📌 Caching Strategy Per API Resource  
+
+## **📂 Category API**  
+### **✅ Cached Endpoints:**  
+- **`CategoryListResource.get`** – Caches the **full category list** (24-hour validity).  
+- **`CategoryResource.get`** – Caches **details of a specific category** (by ID).  
+
+### **❌ Cache Invalidation:**  
+- **All `POST`, `PUT`, and `DELETE` operations** clear the **entire category cache** to prevent outdated data from being served.  
+
+---
+
+## **📂 Food API**  
+### **✅ Cached Endpoints:**  
+- **`FoodListResource.get`** – Caches the **complete list of food items**.  
+- **`FoodResource.get`** – Caches **individual food item details** (by ID).  
+
+### **❌ Cache Invalidation:**  
+- Any **modifying operations (`POST`, `PUT`, `DELETE`)** clear the cache to ensure **immediate updates** are reflected in `GET` responses.  
+
+---
+
+## **📂 Ingredient API**  
+### **✅ Cached Endpoints:**  
+- **`IngredientListResource.get`** – Caches the **full ingredient list**.  
+- **`IngredientResource.get`** – Caches **specific ingredient details**.  
+
+### **❌ Manual & Automatic Cache Clearing:**  
+- **Auto-clear:** The `auto_clear_cache` decorator automatically clears cache on `POST`, `PUT`, `DELETE`.  
+- **Manual Clear (`clear_cache` method):**  
+  - Uses `cache.delete_memoized` to target and clear **both the ingredient list and individual ingredients**.  
+  - Ensures cache **accuracy without deleting unrelated data**.  
+
+---
+
+## **📂 Nutritional Information API**  
+### **✅ Cached Endpoints:**  
+- **`NutritionalInfoListResource.get`** – Caches **nutritional information list**.  
+- **`NutritionalInfoResource.get`** – Caches **details of a specific nutritional entry**.  
+
+### **❌ Cache Invalidation:**  
+- **Any `POST`, `PUT`, or `DELETE` operation** clears the cache to prevent serving stale nutritional data.  
+
+---
+
+## **📂 Recipe API**  
+### **✅ Cached Endpoints:**  
+- **`RecipeListResource.get`** – Caches the **full list of recipes**.  
+- **`RecipeResource.get`** – Caches **individual recipe details**.  
+- **`RecipeIngredientResource.get` & `RecipeCategoryResource.get`**  
+  - Caches **recipe details** including **ingredients & categories**.  
+  - Uses a **full recipe data caching strategy** for consistency.  
+
+### **❌ Cache Invalidation:**  
+- Any **modifying operations** (e.g., adding/removing ingredients, updating categories, editing recipes) **clear the recipe cache** to ensure updates are **immediately available** in `GET` requests.  
+
+---
+
+# 🚀 **Final Thoughts**  
+
+### **✅ Why Our Caching Strategy Works:**  
+- **Improves API Performance** – Cached responses **reduce database queries**, enhancing response times.  
+- **Ensures Fresh Data** – Auto-clearing ensures **modifications are reflected instantly**.  
+- **Balances Efficiency & Consistency** – Some APIs use **targeted cache clearing** to optimize invalidations.  
+
+Our approach **reduces database load, speeds up responses, and ensures accuracy**—making our API **scalable and high-performing**.
+
 
 ---
 
