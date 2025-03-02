@@ -447,9 +447,11 @@ Explain your authentication scheme here. Describe the authentication requirement
 ---
 
 ---
+
 ## 📌 AI Disclaimer
-For the third deliverable of the PWP course, we have mainly used AI for correcting texts and generating markdown text (readme and wiki).
-Additionally, we have used some reference from: [PWP_CrustyCrabs GitHub repository] (https://github.com/khacha329/PWP_CrustyCrabs) to enhance our code quality and structure.  
+-For the third deliverable of the PWP course, we have mainly used AI for correcting texts and generating markdown text (readme and wiki).
+-Additionally, we have used some reference from: [PWP_CrustyCrabs GitHub repository] (https://github.com/khacha329/PWP_CrustyCrabs) to enhance our -code quality and structure.  
+
 ---
 
 ## Resources allocation
