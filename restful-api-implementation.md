@@ -245,16 +245,72 @@ Write a short rationale of how URL converters are used, including your thoughts 
 </details>
 
 ---
-| **Converter**                        | **File**               | **Used In URL**                                                   | **Converts To**                        | **Returns** | **Reason for Choice** |
-|--------------------------------------|-----------------------|------------------------------------------------------------------|-----------------------------------------|-------------|--------------------------------------------|
-| **CategoryConverter**                 | `category.py`         | `/api/categories/<category:category_id>/`                        | Converts category ID **to int**        | `category_id` | Ensures category ID is always valid <br> and prevents incorrect data from reaching the logic |
-| **FoodConverter**                     | `food.py`             | `/api/foods/<food:food_id>/`                                     | Converts food ID **to int**            | `food_id` | Ensures valid food ID and prevents <br> errors in food-related operations |
-| **IngredientConverter**                | `ingredient.py`       | `/api/ingredients/<ingredient:ingredient_id>/`                   | Converts ingredient ID **to int**      | `ingredient_id` | Standardizes ingredient ID validation <br> and ensures API receives only valid IDs |
-| **NutritionalInfoConverter**           | `nutritional_info.py` | `/api/nutritional-info/<nutritional_info_id>/`  | Converts nutritional info ID **to int** | `nutritional_info_id` | Prevents invalid nutritional info IDs <br> from reaching the database |
-| **RecipeConverter**                    | `recipe.py`           | `/api/recipes/<recipe:recipe_id>/`                               | Converts recipe ID **to int**          | `recipe_id` | Ensures recipe ID is always an integer <br> and prevents incorrect URL parameters |
-| **Recipe (IngredientConverter)**       | `recipe.py`           | `/api/recipes/<recipe:recipe_id>/ingredients/<ingredient:ingredient_id>/` | Fetches **Ingredient object** | `Ingredient` | Retrieves the full **Ingredient object** <br> before processing to avoid redundant queries |
-| **Recipe (CategoryConverter)**         | `recipe.py`           | `/api/recipes/<recipe:recipe_id>/category/<category:category_id>/` | Fetches **Category object** | `Category` | Ensures that recipes are assigned to <br> valid categories before processing |
-
+<table style="width:100%; table-layout:fixed; border-collapse: collapse;">
+    <tr>
+        <th style="width: 10%;">Converter</th>
+        <th style="width: 8%;">File</th>
+        <th style="width: 18%;">Used In URL</th>
+        <th style="width: 12%;">Converts To</th>
+        <th style="width: 8%;">Returns</th>
+        <th style="width: 44%;">Reason for Choice</th>
+    </tr>
+    <tr>
+        <td><b>CategoryConverter</b></td>
+        <td><code>category.py</code></td>
+        <td><code>/api/categories/&lt;category:category_id&gt;/</code></td>
+        <td>Converts category ID <b>to int</b></td>
+        <td><code>category_id</code></td>
+        <td style="word-wrap: break-word;">Ensures category ID is always valid and prevents incorrect data from reaching the logic.</td>
+    </tr>
+    <tr>
+        <td><b>FoodConverter</b></td>
+        <td><code>food.py</code></td>
+        <td><code>/api/foods/&lt;food:food_id&gt;/</code></td>
+        <td>Converts food ID <b>to int</b></td>
+        <td><code>food_id</code></td>
+        <td style="word-wrap: break-word;">Ensures valid food ID and prevents errors in food-related operations.</td>
+    </tr>
+    <tr>
+        <td><b>IngredientConverter</b></td>
+        <td><code>ingredient.py</code></td>
+        <td><code>/api/ingredients/&lt;ingredient:ingredient_id&gt;/</code></td>
+        <td>Converts ingredient ID <b>to int</b></td>
+        <td><code>ingredient_id</code></td>
+        <td style="word-wrap: break-word;">Standardizes ingredient ID validation and ensures API receives only valid IDs.</td>
+    </tr>
+    <tr>
+        <td><b>NutritionalInfoConverter</b></td>
+        <td><code>nutritional_info.py</code></td>
+        <td><code>/api/nutritional-info/&lt;nutritional_info:nutritional_info_id&gt;/</code></td>
+        <td>Converts nutritional info ID <b>to int</b></td>
+        <td><code>nutritional_info_id</code></td>
+        <td style="word-wrap: break-word;">Prevents invalid nutritional info IDs from reaching the database.</td>
+    </tr>
+    <tr>
+        <td><b>RecipeConverter</b></td>
+        <td><code>recipe.py</code></td>
+        <td><code>/api/recipes/&lt;recipe:recipe_id&gt;/</code></td>
+        <td>Converts recipe ID <b>to int</b></td>
+        <td><code>recipe_id</code></td>
+        <td style="word-wrap: break-word;">Ensures recipe ID is always an integer and prevents incorrect URL parameters.</td>
+    </tr>
+    <tr>
+        <td><b>Recipe (IngredientConverter)</b></td>
+        <td><code>recipe.py</code></td>
+        <td><code>/api/recipes/&lt;recipe:recipe_id&gt;/ingredients/&lt;ingredient:ingredient_id&gt;/</code></td>
+        <td>Fetches <b>Ingredient object</b></td>
+        <td><code>Ingredient</code></td>
+        <td style="word-wrap: break-word;">Retrieves the full <b>Ingredient object</b> before processing to avoid redundant queries.</td>
+    </tr>
+    <tr>
+        <td><b>Recipe (CategoryConverter)</b></td>
+        <td><code>recipe.py</code></td>
+        <td><code>/api/recipes/&lt;recipe:recipe_id&gt;/category/&lt;category:category_id&gt;/</code></td>
+        <td>Fetches <b>Category object</b></td>
+        <td><code>Category</code></td>
+        <td style="word-wrap: break-word;">Ensures that recipes are assigned to valid categories before processing.</td>
+    </tr>
+</table>
 
 ---
 
