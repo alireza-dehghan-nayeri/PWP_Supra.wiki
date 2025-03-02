@@ -164,7 +164,51 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: **Addressability**: Resources in API have unique URLs that point to their addresses. URL converters are used for convenience of converting the id in the URL and get object to ensure proper addressing of resources.
+For example:
+
+* /api/foods/ addresses the collection of all food items
+* /api/foods/<food:food_id>/ addresses a specific food item
+* /api/recipes/<recipe:recipe_id>/ingredients/ addresses ingredients within a specific recipe
+
+Our API allows access to both whole collections and individual objects. For example:
+* /api/recipes/ returns all recipes
+* /api/recipes/1/ would return only the recipe with ID 1 
+* /api/recipes/1/ingredients/ would return ingredients specifically for recipe 1.
+
+:pencil2: **Uniform Interface**: Our API uses standard HTTP methods across all resources:
+* GET: Used to retrieve resources without modifying them
+* * Example: GET /api/categories/ returns all categories as JSON:
+* * * [{"category_id": 1, "description": "Traditional Italian cuisine", "name": "Italian"}, {"category_id": 2, "description": "Meat-free dishes", "name": "Vegetarian"}
+
+* POST: Used to create new resources
+* * Example: POST /api/ingredients/ with a JSON body:
+* * * ingredient = {
+        "name": "Test Ingredient",
+        "image_url": "test_ingredient.jpg"
+    }
+    Creates a new ingredient and returns the serialized resource.
+
+* PUT: Used to update existing resources
+* * Example: PUT /api/recipes/1/ with a JSON body:
+* * * recipe = {
+        "food_id": 1,
+        "instruction": (
+            "1. Make dough with flour, water, and yeast\n"
+            "2. Spread tomato sauce\n"
+            "3. Add fresh mozzarella and basil\n"
+            "4. Bake at 450°F for 15 minutes"
+        ),
+        "prep_time": 30,
+        "cook_time": 15,
+        "servings": 4
+    }
+    Updates the specified recipe's attributes.
+
+* DELETE: Used to remove resources
+* * Example: DELETE /api/foods/1/ removes the food item with ID 1.
+
+All resource operations follow a structure & pattern, making the API predictable to use.
 
 ---
 
