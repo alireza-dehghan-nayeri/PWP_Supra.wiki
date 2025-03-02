@@ -56,8 +56,18 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+|FoodListResource      |/api/foods/ |All food objects address|GET, POST|YES|
+|FoodResource          |/api/foods/<food:food_id>/|A single food object address|GET, PUT, DELETE|YES|
+|IngredientListResource      |/api/ingredients/ |All ingredient objects address|GET, POST|YES|
+|IngredientResource          |/api/ingredients/<ingredient:ingredient_id>/|A single ingredient object address|GET, PUT, DELETE|YES|
+|CategoryListResource      |/api/categories/ |All categories objects address|GET, POST|YES|
+|CategoryResource          |/api/categories/<category:category_id>/|A single category object address|GET, PUT, DELETE|YES|
+|NutritionalInfoListResource      |/api/nutritional-info/ |All nutritional-info objects address|GET, POST|YES|
+|NutritionalInfoResource          |/api/nutritional-info/<nutritional_info:nutritional_info_id>/|A single nutritional-info object address|GET, PUT, DELETE|YES|
+|RecipeListResource          |/api/recipes/|All recipe objects address|GET, POST|YES|
+|RecipeResource      |/api/recipes/<recipe:recipe_id>/ |A single recipe object address|GET, PUT, DELETE|YES|
+|RecipeIngredientResource          |/api/recipes/<recipe:recipe_id>/ingredients/|Address for managing ingredients within a specific recipe|GET, POST, PUT, DELETE|YES|
+|RecipeCategoryResource|/api/recipes/<recipe:recipe_id>/categories/ |Address for managing categories associated with a specific recipe|GET, POST, PUT, DELETE|YES|
 
 ---
 
