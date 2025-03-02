@@ -264,7 +264,7 @@ While converters improve API efficiency, they introduce some **trade-offs**:
 - **Free-text parameters, like `search_query`, do not use converters** since they don't require validation at the routing level.
 
 ## 🚀 Conclusion
-While URL converters introduce a slight overhead, they significantly improve ** maintainability, error handling, and validation** of code. Their use in our API ensures that incoming requests are correctly formatted, reducing the risk of invalid data reaching the application.
+While URL converters introduce a slight overhead, they significantly improve **maintainability, error handling, and validation** of code. Their use in our API ensures that incoming requests are correctly formatted, reducing the risk of invalid data reaching the application.
 
 ## 📌 URL Converters Used in the API
 ---
@@ -293,7 +293,39 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: *Write your text here*
+# JSON Schema Description and Validation Decisions
+
+The JSON schemas for the **Food Manager** application define structured data representations for food items, recipes, ingredients, categories, and nutritional information. These schemas ensure data integrity, enforce relationships between entities, and apply necessary validation rules to maintain consistency.
+
+## Key Validation Decisions
+
+### **Primary Keys & Foreign Keys**
+- Each entity has a unique `id` field as a **primary key** (`food_id`, `recipe_id`, etc.).
+- Foreign key relationships are used to maintain referential integrity (e.g., `recipe_id` in `NutritionalInfo` ensures each recipe has only one nutrition entry).
+- **Cascade delete** is applied to ensure that deleting a parent entity removes associated records (e.g., deleting a `Food` removes its `Recipes`).
+
+### **Field Constraints**
+- **String fields** (e.g., `name`, `description`) have length constraints:
+  - `name` **max 64 characters**
+  - `description` **max 255 characters**
+  - Optimized for database performance.
+- **Numeric fields** (e.g., `prep_time`, `cook_time`, `calories`) have `CheckConstraint` validations:
+  - **Non-negative values** for `calories`, `protein`, `carbs`, and `fat`.
+  - **Positive values** for `servings` and `quantity` in `RecipeIngredient` to prevent meaningless values.
+
+### **Uniqueness & Required Fields**
+- `name` fields in `Food`, `Ingredient`, and `Category` are **unique** to avoid duplicates.
+- Fields essential to functionality (`instruction`, `prep_time`, `cook_time`, `servings`) are **required** (`nullable=False`).
+
+### **Many-to-Many Relationships**
+- `RecipeIngredient` and `RecipeCategory` are **association tables** linking `Recipes` to `Ingredients` and `Categories`, respectively.
+- **Composite primary keys** (`recipe_id`, `ingredient_id` and `recipe_id`, `category_id`) ensure uniqueness in these tables.
+
+### **Default Values**
+- `unit` in `RecipeIngredient` defaults to `"piece"` to prevent missing measurement units.
+
+These validations collectively ensure **data accuracy, enforce meaningful constraints, and maintain consistency** in the application.
+
 
 ---
 
