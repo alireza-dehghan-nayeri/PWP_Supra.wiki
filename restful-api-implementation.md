@@ -217,7 +217,9 @@ All resource operations follow a structure & pattern, making the API predictable
 * The cache implementation (@cache.cached) doesn't violate statelessness as it's simply an optimization technique.
 * Each request to API processes independently.
 
-For example, when adding an ingredient to a specific recipe, data must have the recipe_id in the URL (/api/recipes/<recipe:recipe_id>/ingredients/) and the ingredient details in the request body. The server doesn't remember previous requests or maintain data between requests.
+<span style="font-size: 14px;">For example, when adding an ingredient to a specific recipe, data must have the <code>recipe_id</code> in the URL (<code>/api/recipes/&lt;recipe:recipe_id&gt;/ingredients/</code>) and the ingredient details in the request body. The server doesn't remember previous requests or maintain data between requests.</span>
+<small>For example, when adding an ingredient to a specific recipe, data must have the <code>recipe_id</code> in the URL (<code>/api/recipes/&lt;recipe:recipe_id&gt;/ingredients/</code>) and the ingredient details in the request body. The server doesn't remember previous requests or maintain data between requests.</small>
+
 ---
 
 ## Extras
