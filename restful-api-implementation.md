@@ -442,7 +442,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: Currently, our API **does not use authentication**, meaning **all endpoints are publicly accessible**.
 
 ---
 
