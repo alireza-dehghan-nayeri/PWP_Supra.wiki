@@ -142,7 +142,10 @@ In this section it is your responsibility that your API handles requests correct
 </details>
 
 ---
-:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
+:pencil2: *We have wrote test cases for each api and encountered few issues that are given below: 
+* Testing helped us in providing the valid required data schema to trigger the API
+* Testing helped us in refining the error responses with appropriate status code
+* Through testing we also figured out that the appropriate pytest fixtures are required to evaluate the API e.g triggering a GET request to utl "/api/recipes/1/ingredients/" should have recipe object fixture setup in order to pass the test case
 
 ---
 
