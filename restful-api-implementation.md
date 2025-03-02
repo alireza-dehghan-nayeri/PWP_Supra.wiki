@@ -210,6 +210,14 @@ Our API allows access to both whole collections and individual objects. For exam
 
 All resource operations follow a structure & pattern, making the API predictable to use.
 
+
+
+**Statelessness**: API is stateless as it doesn't store information between requests. Each request contains all the information needed to process it:
+
+* The cache implementation (@cache.cached) doesn't violate statelessness as it's simply an optimization technique.
+* Each request to API processes independently.
+
+For example, when adding an ingredient to a specific recipe, data must have the recipe_id in the URL (/api/recipes/<recipe:recipe_id>/ingredients/) and the ingredient details in the request body. The server doesn't remember previous requests or maintain data between requests.
 ---
 
 ## Extras
