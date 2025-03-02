@@ -51,8 +51,29 @@ A list of all resourcess. Each resource should include its URL, a short descript
 </details>
 
 ---
-
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
+---
+## 📌 Rationale for URL Converters in Our API
+URL converters are essential in our API for handling **path parameters efficiently**. They ensure that parameters like IDs are correctly formatted before reaching the application logic, reducing the need for redundant validation in multiple route handlers.
+
+### ✅ Benefits of Using URL Converters
+- **Improved Readability** – Instead of manually validating IDs in every endpoint, converters centralize this logic.
+- **Automatic Validation** – They reject invalid parameters before they reach the main API logic.
+- **Efficient Object Retrieval** – Some converters fetch database objects directly, ensuring valid references before processing.
+
+### ⚖️ Possible Trade-offs
+While converters improve API efficiency, they introduce some **trade-offs**:
+- **Performance Impact** – Fetching full objects in converters (e.g., `Recipe (IngredientConverter)`) adds database queries, which may slow down high-traffic endpoints.
+- **Debugging Complexity** – Since conversions happen before the request reaches the route function, troubleshooting issues may require checking both the converter and route logic.
+- **Limited Use for Free-Text Parameters** – Converters work well for structured data like IDs but are unnecessary for free-text parameters like search queries.
+
+## 🔍 URL Parameter Breakdown
+- **IDs like `recipe_id`, `category_id`, and `food_id`** use converters to ensure they are valid integers.
+- **Some converters, like `Recipe (IngredientConverter)`, fetch full objects** to verify their existence before processing.
+- **Free-text parameters, like `search_query`, do not use converters** since they don't require validation at the routing level.
+
+## 🚀 Conclusion
+While URL converters introduce a small overhead, they significantly improve **code maintainability, error handling, and validation**. Their use in our API ensures that incoming requests are correctly formatted, reducing the risk of invalid data reaching the application.
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
