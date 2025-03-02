@@ -367,8 +367,8 @@ Explain your authentication scheme here. Describe the authentication requirement
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |Food & Category API Resource + Converters|Alireza Dehghan Nayeri|4h| 
-|Ingredient & Nutrition Info API Resource + + Converters|Fatemeh Soufian Khkestar|4h| 
-|Recipe API Resource + API Tests + Wiki|Ailyah Christopher|5h| 
+|Ingredient & Nutrition Info API Resource + Converters|Fatemeh Soufian Khkestar|4h| 
+|Recipe API Resource + API Tests + Utils + Wiki|Ailyah Christopher|5h| 
 |API Caching + Wiki + PyLinting + Structuring Code|Santosh Rokaya|4.5h| 
 
 
