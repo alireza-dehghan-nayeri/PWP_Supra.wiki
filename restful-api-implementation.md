@@ -55,7 +55,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|FoodListResource      |/api/foods/ |All food objects address|GET, POST|YES|
+|FoodCollection |/api/foods/ |All food objects address|GET, POST|YES|
 |FoodResource          |/api/foods/<food:food_id>/|A single food object address|GET, PUT, DELETE|YES|
 |IngredientListResource      |/api/ingredients/ |All ingredient objects address|GET, POST|YES|
 |IngredientResource          |/api/ingredients/<ingredient:ingredient_id>/|A single ingredient object address|GET, PUT, DELETE|YES|
