@@ -327,9 +327,6 @@ Explain your caching decisions here. Include an explanation for every GET method
 </details>
 
 ---
-
-## 📌 General Strategy  
-
 ### **Class‑Level Caching**  
 We use a **class-level decorator** (`@class_cache`) to wrap all **GET methods** in our resources. This decorator:  
 - **Caches the response** using the **full request path** as the key, meaning different URL parameters (like query strings) result in distinct cached responses.  
@@ -341,38 +338,36 @@ We use a **class-level decorator** (`@class_cache`) to wrap all **GET methods** 
 For **data-modifying operations** (`POST`, `PUT`, `DELETE`), we use an **`auto_clear_cache` decorator** (or targeted manual clearing in some cases, as seen in the **Ingredient API**).  
 - When a **modifying operation occurs**, the cache is **cleared immediately** to ensure that subsequent **GET requests** return fresh data.  
 
----
-
-## 📌 Specific Endpoints  
+### 🛠️ Specific Endpoints:
 
 ### **Category API**  
-#### **🔹 GET Methods**  
+#### **GET Methods**  
 - **`CategoryListResource.get`** – Caches the **complete list of categories**.  
   - Since category data **rarely changes**, caching for **24 hours** minimizes database load.  
 - **`CategoryResource.get`** – Caches the **details of a specific category** (by its **ID**).  
   - This ensures repeated requests for the **same category** are served quickly.  
 
-#### **🔹 Cache Clearing**  
+#### **Cache Clearing**  
 - **Any `POST`, `PUT`, or `DELETE` operation** in the category endpoints **automatically clears the entire cache** to prevent serving stale data.  
 
 ---
 
 ### **Food API**  
-#### **🔹 GET Methods**  
+#### **GET Methods**  
 - **`FoodListResource.get`** – Caches the **full list of food items**, reducing the database load for repeated requests.  
 - **`FoodResource.get`** – Caches **details of an individual food item** by its **ID**.  
 
-#### **🔹 Cache Clearing**  
+#### **Cache Clearing**  
 - **Modifying operations** (`POST`, `PUT`, `DELETE`) in the **Food API** trigger a **cache clear**, ensuring that **any updates to food items** are immediately reflected in subsequent **GET responses**.  
 
 ---
 
 ### **Ingredient API**  
-#### **🔹 GET Methods**  
+#### **GET Methods**  
 - **`IngredientListResource.get`** – Caches the **full list of ingredients**.  
 - **`IngredientResource.get`** – Caches the **details of a specific ingredient**.  
 
-#### **🔹 Manual Cache Clearing**  
+#### **Manual Cache Clearing**  
 - In addition to **automatic cache clearing** provided by the **class-level decorator**, the **Ingredient API** includes a **custom `clear_cache` method** that:  
   - Uses **`cache.delete_memoized`** to **target and clear caches** for both:  
     - The **ingredient list**  
@@ -382,37 +377,32 @@ For **data-modifying operations** (`POST`, `PUT`, `DELETE`), we use an **`auto_c
 ---
 
 ### **Nutritional Information API**  
-#### **🔹 GET Methods**  
+#### **GET Methods**  
 - **`NutritionalInfoListResource.get`** – Caches the **list of nutritional information objects**.  
 - **`NutritionalInfoResource.get`** – Caches the **details of a specific nutritional information item**.  
 
-#### **🔹 Cache Clearing**  
+#### **Cache Clearing**  
 - As with other resources, any **modifying operations** (`POST`, `PUT`, `DELETE`) trigger a **cache clear** to prevent serving stale nutritional data.  
 
 ---
 
 ### **Recipe API**  
-#### **🔹 GET Methods**  
+#### **GET Methods**  
 - **`RecipeListResource.get`** – Caches the **complete list of recipes**.  
 - **`RecipeResource.get`** – Caches the **details of a specific recipe** by its **ID**.  
 - **`RecipeIngredientResource.get` & `RecipeCategoryResource.get`**  
   - Both endpoints **cache recipe details** (including ingredients or categories).  
   - Even though these endpoints focus on **specific associations**, they use the **full recipe data caching strategy** to keep things consistent.  
 
-#### **🔹 Cache Clearing**  
+#### **Cache Clearing**  
 - **Modifying operations** (e.g., **adding/removing ingredients or categories, updating recipes**) automatically **clear the cache**.  
   - This ensures that **any updates** to **recipes or their associations** are reflected in subsequent **GET requests**.  
 
----
-
-### **🚀 Conclusion**  
+--- 
 By implementing **class-level caching** and **manual cache clearing**, we:  
-✅ **Reduce database load** and **improve performance** by caching frequently accessed data.  
-✅ **Ensure data consistency** by automatically clearing outdated cache entries when updates occur.  
-✅ **Use targeted cache clearing** (e.g., in the **Ingredient API**) to maintain accuracy **without affecting unrelated resources**.  
-
-Our caching strategy **balances performance and data freshness**, making our API **efficient and scalable**.  
-
+* **Reduce database load** and **improve performance** by caching frequently accessed data.  
+* **Ensure data consistency** by automatically clearing outdated cache entries when updates occur.  
+* **Use targeted cache clearing** (e.g., in the **Ingredient API**) to maintain accuracy **without affecting unrelated resources**.  
 ---
 
 ### Authentication
