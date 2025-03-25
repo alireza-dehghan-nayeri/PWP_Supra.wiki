@@ -55,18 +55,18 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|FoodListResource |/api/foods/ |All food objects address|GET, POST|YES|
-|FoodResource |/api/foods/<food:food_id>/|A single food object address|GET, PUT, DELETE|YES|
-|IngredientListResource |/api/ingredients/ |All ingredient objects address|GET, POST|YES|
-|IngredientResource |/api/ingredients/<ingredient:ingredient_id>/|A single ingredient object address|GET, PUT, DELETE|YES|
-|CategoryListResource |/api/categories/ |All categories objects address|GET, POST|YES|
-|CategoryResource |/api/categories/<category:category_id>/|A single category object address|GET, PUT, DELETE|YES|
-|NutritionalInfoListResource |/api/nutritional-info/ |All nutritional-info objects address|GET, POST|YES|
-|NutritionalInfoResource |/api/nutritional-info/<nutritional_info:nutritional_info_id>/|A single nutritional-info object address|GET, PUT, DELETE|YES|
-|RecipeListResource |/api/recipes/|All recipe objects address|GET, POST|YES|
-|RecipeResource |/api/recipes/<recipe:recipe_id>/ |A single recipe object address|GET, PUT, DELETE|YES|
-|RecipeIngredientResource          |/api/recipes/<recipe:recipe_id>/ingredients/|Address for managing ingredients within a specific recipe|GET, POST, PUT, DELETE|YES|
-|RecipeCategoryResource|/api/recipes/<recipe:recipe_id>/categories/ |Address for managing categories associated with a specific recipe|GET, POST, PUT, DELETE|YES|
+|FoodListResource |/api/foods/ |Resource for handling operations on the list of food items|GET, POST|YES|
+|FoodResource |/api/foods/<food:food_id>/|Resource for handling operations on a single food item|GET, PUT, DELETE|YES|
+|IngredientListResource |/api/ingredients/ |Resource for handling list operations on ingredients|GET, POST|YES|
+|IngredientResource |/api/ingredients/<ingredient:ingredient_id>/|Resource for handling operations on a single ingredient|GET, PUT, DELETE|YES|
+|CategoryListResource |/api/categories/ |Resource for handling operations on the list of categories|GET, POST|YES|
+|CategoryResource |/api/categories/<category:category_id>/|Resource for handling operations on a single category|GET, PUT, DELETE|YES|
+|NutritionalInfoListResource |/api/nutritional-info/ |Resource for handling operations on the list of nutritional information items|GET, POST|YES|
+|NutritionalInfoResource |/api/nutritional-info/<nutritional_info:nutritional_info_id>/|Resource for handling operations on a single nutritional information item|GET, PUT, DELETE|YES|
+|RecipeListResource |/api/recipes/|Resource for handling operations on the list of recipes|GET, POST|YES|
+|RecipeResource |/api/recipes/<recipe:recipe_id>/ |Resource for handling operations on a single recipe identified by its recipe_id|GET, PUT, DELETE|YES|
+|RecipeIngredientResource |/api/recipes/<recipe:recipe_id>/ingredients/|Resource for managing ingredients associated with a specific recipe|GET, POST, PUT, DELETE|YES|
+|RecipeCategoryResource|/api/recipes/<recipe:recipe_id>/categories/ |Resource for managing categories associated with a specific recipe|GET, POST, PUT, DELETE|YES|
 
 ---
 
@@ -244,30 +244,16 @@ Write a short rationale of how URL converters are used, including your thoughts 
 </details>
 
 ---
-### 📌 Rationale for URL Converters in Our API
-In our API, we rely on URL converters to handle path parameters efficiently. They validate parameters like IDs are in the correct format before hitting the application logic, which helps to eliminate unnecessary validation in route handlers.
+In our API, we rely on URL converters to handle path parameters efficiently. They validate parameters like IDs to ensure they are in the correct format before hitting the application logic, which helps eliminate unnecessary validation in route handlers. 
 
-### ✅ Benefits of Using URL Converters
-- **Improved Readability** – Instead of manually validating IDs in every endpoint, converters centralize this logic.
-- **Auto Validation** – They eliminate invalid parameters before they hit the main API logic.
-- **Efficient Object Retrieval** – Some converters fetch database objects directly, ensuring valid references before processing.
+Using URL converters offers several benefits. First, they improve readability by centralizing validation logic instead of manually checking IDs in every endpoint. They also provide automatic validation, filtering out invalid parameters before they reach the main API logic. Additionally, some converters fetch database objects directly, ensuring valid references before further processing.
 
-### ⚖️ Possible Trade-offs
-While converters improve API efficiency, they introduce some **trade-offs**:
-- **Performance Issue** – Fetching full objects in converters (e.g., `Recipe (IngredientConverter)`) adds database queries, which may slow down high-traffic endpoints.
-- **Debugging Complexity** – Since conversions take place before the request reaches the route function, troubleshooting issues may require checking both the converter and route logic.
-- **Limited Use for Free-Text Parameters** – Converters work well for structured data like IDs but are unnecessary for free-text parameters like search queries.
+However, there are some trade-offs to consider. Fetching full objects in converters, such as `Recipe (IngredientConverter)`, adds extra database queries, which may slow down high-traffic endpoints. Debugging can also become more complex since conversions occur before the request reaches the route function, requiring developers to check both the converter and the route logic. Furthermore, converters are not suitable for free-text parameters like search queries, as they are better suited for structured data like IDs.
 
-## 🔍 URL Parameter Breakdown
-- **IDs such as `recipe_id`, `category_id`, and `food_id`** use converters to ensure they are valid integers.
-- **Some converters, like `Recipe (IngredientConverter)`, fetch full objects** to verify their existence before processing.
-- **Free-text parameters, like `search_query`, do not use converters** since they don't require validation at the routing level.
+URL parameter handling follows a structured approach. IDs such as `recipe_id`, `category_id`, and `food_id` use converters to ensure they are valid integers. Some converters, like `Recipe (IngredientConverter)`, fetch full objects to verify their existence before processing. Free-text parameters, such as `search_query`, do not use converters since they don't require validation at the routing level.
 
-## 🚀 Conclusion
-While URL converters introduce a slight overhead, they significantly improve **maintainability, error handling, and validation** of code. Their use in our API ensures that incoming requests are correctly formatted, reducing the risk of invalid data reaching the application.
+### URL Converters Used in the API
 
-## 📌 URL Converters Used in the API
----
 | **Converter**                        | **File**               | **Used In URL**                                                   | **Converts To**                        | **Returns** | **Reason for Choice** |
 |--------------------------------------|-----------------------|------------------------------------------------------------------|-----------------------------------------|-------------|------------------------|
 | **CategoryConverter**                 | `category.py`         | `/api/categories/<category:category_id>/`                        | Converts category ID **to int**        | `category_id` | Ensures valid category ID |
@@ -442,9 +428,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: Currently, our API **does not use authentication**, meaning **all endpoints are publicly accessible**.
-
----
+Currently, our API **does not use authentication**, meaning **all endpoints are publicly accessible**.
 
 ---
 
