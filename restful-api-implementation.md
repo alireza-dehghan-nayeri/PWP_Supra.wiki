@@ -53,7 +53,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 ---
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
+|  Resource name       | Resource url | Resource description                  | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
 |FoodListResource |/api/foods/ |Resource for handling operations on the list of food items|GET, POST|YES|
 |FoodResource |/api/foods/<food:food_id>/|Resource for handling operations on a single food item|GET, PUT, DELETE|YES|
