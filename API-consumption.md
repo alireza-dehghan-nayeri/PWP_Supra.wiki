@@ -101,7 +101,10 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: *Add your diagrams here*
+<img width="217" alt="Screenshot 2025-05-14 at 20 43 04" src="https://github.com/user-attachments/assets/fd3dec4c-24e1-4d3e-a8de-bfaffd5b769d" />
+<img width="675" alt="Screenshot 2025-05-14 at 20 43 16" src="https://github.com/user-attachments/assets/854915f6-33f4-483b-ab2b-a3befdf25aa1" />
+<img width="508" alt="Screenshot 2025-05-14 at 20 43 31" src="https://github.com/user-attachments/assets/280a41ab-3ede-484b-8624-972a55471b1d" />
+
 
 ---
 
