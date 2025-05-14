@@ -59,7 +59,7 @@ You must provide a description of the application. You must clarify which are th
 </details>
 
 ---
-:pencil2: *Write here your application description*
+The client application implemented consumes and uses resources defined/integrated for the whole food manager in order to give user a convenience to perform CRUD operations. Client application uses the urls returned by the resources in order to perform further operations for a user where a user can add, update, view and delete Food, Recipes, Nutritional Info, Categories and Ingredients. User will be shown an interactive terminal app where the user will be given options to deal with each resource after the input of right key that client demands for. Client application is directly interacting with APIs and database in order to achieve the end goal. 
 
 ---
 
