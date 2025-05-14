@@ -63,6 +63,11 @@ Include a state diagram of your application, with all the application states. Ea
 
 :pencil2: *Draw here your state machine diagram*
 
+
+![PWP](https://github.com/user-attachments/assets/1a0a3cbf-dfb1-4b12-acc3-255dfe84b256)
+
+
+
 ---
 ## Hypermedia implementation 
 
@@ -140,6 +145,41 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 :pencil2: <em>Write your text here </em>
 
+We used the Mason mediatype as it was presented in course materials as a dynamic way for clients to be able to discover how to use the api while using it making it more easily navigable. MASON extends standard JSON with explicit hypermedia controls (@controls) and support for linking to documentation (profile), error representations, and user guidance. This allows us to clearly describe not only the structure of our resources, but also the actions available to clients.
+
+While MASON supports IANA-registered link relations, we introduced several custom link relations to better reflect domain-specific operations and affordances that are not adequately covered by existing IANA entries.
+
+| Control Name          | Type   |
+|-----------------------|--------|
+| self                  | IANA   |
+| edit                  | IANA   |
+| collection            | IANA   |
+| up                    | IANA   |
+| profile               | IANA   |
+| delete                | Custom |
+| food                  | Custom |
+| recipes-all           | Custom |
+| ingredients-all       | Custom |
+| foods-all             | Custom |
+| categories-all        | Custom |
+| add-category          | Custom |
+| add-recipe            | Custom |
+| add-nutritional-info  | Custom |
+| add-ingredient        | Custom |
+| add-food              | Custom |
+
+
+All custom relations are documented under the /food_manager/link-relations/ endpoint, in accordance with MASON best practices.
+
+Our API achieves Connectedness through the use of hypermedia controls embedded in all responses:
+
+* Each resource includes a _links section and an @controls section generated via our MasonBuilder utility.
+* These controls describe not only where to navigate, but what HTTP methods to use, what media types to expect or provide, and how to interact with the system.
+* Clients do not need to hardcode URI structures or maintain out-of-band knowledge of endpoints; instead, they can dynamically discover actions like update, delete, or traverse to related resources.
+* Error responses are also hypermedia-aware and include profile links for understanding failure reasons or recovery options.
+* The use of a single, consistent media type (application/vnd.mason+json) ensures clients can uniformly interpret and act on the provided metadata and affordances.
+
+
 
 ---
 
@@ -179,13 +219,24 @@ For all resources you must cover:
 
 :pencil2: <em>Put the link to your API documentation here</em>
 
+The **Swagger documentation** can be accessed while the API is running locally at:  
+  [http://localhost:5000/apidocs/#/](http://localhost:5000/apidocs/#/)
+
+The documentation source files are located in:  
+  `food_manager/docs/`
+
 
 ---
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|Meetings|All|5h| 
+|Hypermedia Diagram|Alireza|3h| 
+|Fixing old code|Fatemeh|2h| 
+|Hypermedia profile implementation|Fateme|3h| 
+|Hypermedia implementation|Ailyah|5h| 
+|Hypermedia implementation|Alireza|7h| 
+|Swagger Documentation| Santosh |6h| 
+|Swagger Documentation testing| Alireza |1h| 
+|Wiki|Fatemeh|2h| 
