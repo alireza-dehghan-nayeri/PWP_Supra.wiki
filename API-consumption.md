@@ -1,3 +1,4 @@
+
 # Important information for Deadline 5
 
 
@@ -123,8 +124,8 @@ Draw the screen workflow of your client (which are the possible screens that you
 </details>
 
 ---
-
-:pencil2: *Add your diagrams here*
+This is the Category Menu Workflow and it stays the same for all other resources throughout the whole project
+<img width="478" alt="Screenshot 2025-05-14 at 21 55 26" src="https://github.com/user-attachments/assets/f4671037-49e2-4601-bbdb-44f2ed295305" />
 
 ## Client implementation
 
