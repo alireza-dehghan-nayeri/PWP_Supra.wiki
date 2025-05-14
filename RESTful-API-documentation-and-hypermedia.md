@@ -234,7 +234,7 @@ The documentation source files are located in:
 |Meetings|All|5h| 
 |Hypermedia Diagram|Alireza|3h| 
 |Fixing old code|Fatemeh|2h| 
-|Hypermedia profile implementation|Fateme|3h| 
+|Hypermedia profile implementation|Fatemeh|3h| 
 |Hypermedia implementation|Ailyah|5h| 
 |Hypermedia implementation|Alireza|7h| 
 |Swagger Documentation| Santosh |6h| 
