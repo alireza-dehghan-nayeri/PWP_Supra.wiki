@@ -78,9 +78,9 @@ Provide a use case diagram of your application. For each case, specify which is 
 </details>
 
 ---
+![UML](https://github.com/user-attachments/assets/aadf32eb-718c-40b3-9290-e43a648da98a)
 
 
-:pencil2: *Draw your diagram here including a discussion of use cases*
 
 ---
 
