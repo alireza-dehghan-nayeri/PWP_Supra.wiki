@@ -202,7 +202,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: *Put your diagram here*
+![UML](https://github.com/user-attachments/assets/aadf32eb-718c-40b3-9290-e43a648da98a)
 
 ---
 ## Auxiliary service implementation
