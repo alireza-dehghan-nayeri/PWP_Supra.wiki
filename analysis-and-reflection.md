@@ -186,6 +186,14 @@ Name: Santosh Rokaya
 
 Example-project releases aligned with each milestone would clarify expected deliverables and reduce ambiguity when integrating hypermedia patterns, and while exercises on RabbitMQ and AI summary proved valuable, they sometimes stretched relevance from the core API-client integration - aligning auxiliary tasks more closely with project goals could optimize learning. Maintaining OpenAPI specs, Mason profiles, and client help text across multiple files felt repetitive, so introducing code-based documentation generation tools (e.g., Swagger UI via annotations) might lower that burden. Although the course encourages testing, more guidance on structuring tests for auxiliary services and background jobs would help students apply Test Driven Development across all components, and additional lectures or exercise sessions would further reinforce these concepts.
 
+Name: Alireza Dehghan Nayeri
+
+Firstly, I want to emphasize that this course was one of the most valuable and insightful learning experiences I’ve had so far. The depth of knowledge I gained was far greater than in any previous course. The combination of theoretical explanation and hands-on project work made the learning feel both practical and relevant.
+
+That said, there are a few areas where the course could be improved. One of the biggest challenges we faced was during the deployment exercises, particularly due to limited access to the VM resources. We had to wait in queues, which slowed our progress. Additionally, the need to manually contact course staff to request keys created communication issues within our team. In one instance, a team member had already contacted the course staff without informing the rest of us, which led to confusion and delay. I believe this could be improved by automating the provisioning of access keys through Lovelace, so that each team can independently retrieve what they need without relying on staff availability.
+
+Another area for improvement is the extra exercises. While they are a great idea in theory, the volume of additional work felt overwhelming. I found it discouraging to even begin them, as it felt like a significant time commitment. If the scope of extra exercises was more manageable, I would have been more motivated to complete them, especially if they were broken down into smaller, optional mini-tasks.
+
 ---
 
 ## Resources allocation
