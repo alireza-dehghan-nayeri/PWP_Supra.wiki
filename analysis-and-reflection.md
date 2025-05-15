@@ -100,6 +100,18 @@ Name: Santosh Rokaya
 
 We mixed pure numbers (like /api/food/123) and readable names (like /api/recipe/Pizza-Margherita) in our URLs, which made it hard to remember which to use. It would have been better if we picked one consistent ID format for all routes (either simple numbers or UUIDs) and use names only in response bodies or the front-end display. We structured resource classes (e.g., Food, Ingredient, Recipe) without introducing overly fine-grained endpoints. This helped keep the API surface manageable. In future we will continue assessing whether new resources are truly necessary or if query parameters can suffice. It would have been better if we created a mobile application with Google Sign-In feature to provide seamless user onboarding and enable subscription based premium features. I think more meetings, discussions and presentations of work within the group would have helped us to deliver a better project.
 
+
+Name: Alireza Dehghan Nayeri
+
+If I were to start this project again after completing the course, the first thing I would approach differently is how we structured and divided tasks within the team. While we got off to a strong start and made noticeable progress early on, our lack of web development knowledge at the time led to several issues with time management and task distribution. We often underestimated the complexity of certain parts of the system, which caused delays and required significant rework.
+
+Now that I have a much clearer understanding of the development process, I would prioritize planning tasks in a logical sequence—starting with core components like data models, then gradually layering on routes, business logic, and finally, features like hypermedia. This structured approach would allow us to avoid jumping into complex solutions too early and help allocate our time more efficiently.
+
+One specific decision I would reconsider is the creation of a generic resource mixin class for handling database operations across resources. Our initial idea was to abstract out shared logic for functions like get_all and get_by_id, which would allow centralized error handling and reusable patterns. However, building this abstraction too early turned out to be problematic. Because the class was generic, making changes for specific cases—especially during the hypermedia implementation—became very complex. We ended up revising the logic several times and eventually chose to remove the mixin class altogether.
+
+If I were to restart the project now, I would delay building such abstractions until the core logic was stable. This would prevent us from premature generalization and reduce time lost in debugging and restructuring.
+
+
 ---
 
 
