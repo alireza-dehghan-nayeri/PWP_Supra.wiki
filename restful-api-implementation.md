@@ -65,8 +65,8 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |NutritionalInfoResource |/api/nutritional-info/<nutritional_info:nutritional_info_id>/|Resource for handling operations on a single nutritional information item|GET, PUT, DELETE|YES|
 |RecipeListResource |/api/recipes/|Resource for handling operations on the list of recipes|GET, POST|YES|
 |RecipeResource |/api/recipes/<recipe:recipe_id>/ |Resource for handling operations on a single recipe identified by its recipe_id|GET, PUT, DELETE|YES|
-|RecipeIngredientResource |/api/recipes/<recipe:recipe_id>/ingredients/|Resource for managing ingredients associated with a specific recipe|GET, POST, PUT, DELETE|YES|
-|RecipeCategoryResource|/api/recipes/<recipe:recipe_id>/categories/ |Resource for managing categories associated with a specific recipe|GET, POST, PUT, DELETE|YES|
+|RecipeIngredientResource |/api/recipes/<recipe:recipe_id>/ingredients/|Resource for managing ingredients associated with a specific recipe|GET, POST, DELETE|YES|
+|RecipeCategoryResource|/api/recipes/<recipe:recipe_id>/categories/ |Resource for managing categories associated with a specific recipe|GET, POST, DELETE|YES|
 
 ---
 
