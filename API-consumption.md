@@ -218,9 +218,8 @@ Why:
   > “Today you logged 5 Apples and 3 Bananas; overall you have 20 food items in your catalog—5 low-calorie, 10 moderate, 5 high-calorie…”).  
 - Why: Enables clients to get high-level insights without building AI logic into their own apps or overloading the main API with prompt orchestration.
 
----
 
-#Health Check
+# Health Check
 
 
 - Endpoint: `GET /api/health` simply returns:
