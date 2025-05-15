@@ -38,7 +38,7 @@ You can get a maximum of 15 points. Those points can only be used if the student
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+|Prepare postman collection|Alireza|1h| 
 |||| 
 |||| 
 |||| 
