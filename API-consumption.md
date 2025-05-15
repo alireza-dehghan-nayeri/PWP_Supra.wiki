@@ -226,7 +226,7 @@ Why:
   ```json
   { "status": "up" }
 
-All core URLs (Supra API endpoints, Mistral host), port number, and cache interval are controlled via environment variables—making it easy to deploy in different environments or point at mock services for testing.
+All core URLs (Supra API endpoints, Mistral host), port number, and cache interval are controlled via environment variables making it easy to deploy in different environments or point at mock services for testing.
 
 The service is just a single Python script (aux-service.py) with Flask and APScheduler, so it can be run via python aux-service.py, flask run, or under any WSGI server (e.g. Gunicorn).
 
