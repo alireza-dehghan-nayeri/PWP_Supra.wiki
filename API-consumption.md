@@ -181,15 +181,12 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-Auxiliary Service Overview
---------------------------
+#Auxiliary Service Overview
 
 The Auxiliary Service is a lightweight, standalone layer designed to augment and streamline interactions with your core Supra Main API. Rather than having clients directly hit the main API for every request—or embedding caching, analytics or AI logic into that service—it cleanly separates these concerns into its own process boundary. Here’s what it does and why it matters:
 
----
 
-Caching for Performance & Resilience
-------------------------------------
+#Caching for Performance & Resilience
 
 What it caches:
 
@@ -205,19 +202,15 @@ Why:
 - Improves response times for clients by serving from memory.  
 - Graceful degradation if the main API is temporarily unreachable (clients still see the last-known cache).
 
----
 
-Consumption Logging & Aggregate Stats
--------------------------------------
+#Consumption Logging & Aggregate Stats
 
 - Endpoint: `POST /api/consume` – clients record that “2 Apples” (or any other food item) were consumed.  
 - In-memory store: The service holds a list of consumption events (timestamped item + quantity).  
 - Stats endpoint: `GET /api/stats` computes simple aggregates (e.g. total units consumed per item) on the fly, without touching the main API.
 
----
 
-AI-Powered Summary
-------------------
+#AI-Powered Summary
 
 - Endpoint: `GET /api/summary`  
 - What it does: Collates the current cached Foods, Nutrition-Info, and recent consumption stats into a structured prompt, then calls out to a Mistral AI inference host.  
@@ -227,8 +220,8 @@ AI-Powered Summary
 
 ---
 
-Health Check
-------------
+#Health Check
+
 
 - Endpoint: `GET /api/health` simply returns:
   ```json
