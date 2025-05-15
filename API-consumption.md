@@ -165,7 +165,6 @@ This is the Category Menu Workflow and it stays the same for all other resources
 
 # Auxiliary Service
 
-
 ## Service description
 ### Overview
 <details>
@@ -181,56 +180,60 @@ You must provide a description of the service. You must clarify which are the go
 </details>
 
 ---
+### Auxiliary Service Overview
 
-The Auxiliary Service is a lightweight, standalone layer designed to augment and streamline interactions with your core Supra Main API. Rather than having clients directly hit the main API for every request—or embedding caching, analytics or AI logic into that service—it cleanly separates these concerns into its own process boundary. Here’s what it does and why it matters:
+The **Auxiliary Service** is a lightweight, standalone layer designed to augment and streamline interactions with your core Supra Main API. Rather than having clients directly hit the main API for every request—or embedding caching, analytics or AI logic into that service—it cleanly separates these concerns into its own process boundary. Here’s what it does and why it matters:
 
-Caching for Performance & Resilience
+---
 
-What it caches:
+#### Caching for Performance & Resilience
 
-The complete “Foods” collection
+**What it caches:**
 
-The complete “Nutrition‐Info” collection
+- The complete **“Foods”** collection  
+- The complete **“Nutrition-Info”** collection  
 
-How: On startup and then at a configurable interval (default: every 10 minutes), the service issues HTTP requests (with an Accept: application/vnd.mason+json header) to the Supra Main API’s endpoints, storing the full payloads in memory.
+**How:**  
+On startup and then at a configurable interval (default: every 10 minutes), the service issues HTTP requests (with an `Accept: application/vnd.mason+json` header) to the Supra Main API’s endpoints, storing the full payloads in memory.
 
-Why:
+**Why:**
 
-Reduces load on the main API (fewer repeated calls).
+- **Reduces load** on the main API (fewer repeated calls).  
+- **Improves response times** for clients by serving from memory.  
+- **Graceful degradation** if the main API is temporarily unreachable (clients still see the last-known cache).
 
-Improves response times for clients by serving from memory.
+---
 
-Graceful degradation if the main API is temporarily unreachable (clients still see the last‐known cache).
+### Consumption Logging & Aggregate Stats
 
-Consumption Logging & Aggregate Stats
+- **Endpoint:** `POST /api/consume` – clients record that “2 Apples” (or any other food item) were consumed.  
+- **In-memory store:** The service holds a list of consumption events (timestamped item + quantity).  
+- **Stats endpoint:** `GET /api/stats` computes simple aggregates (e.g. total units consumed per item) on the fly, without touching the main API.
 
-Endpoint: POST /api/consume – clients record that “2 Apples” (or any other food item) were consumed.
+---
 
-In-memory store: The service holds a list of consumption events (timestamped item + quantity).
+### AI-Powered Summary
 
-Stats endpoint: GET /api/stats computes simple aggregates (e.g. total units consumed per item) on the fly, without touching the main API.
+- **Endpoint:** `GET /api/summary`  
+- **What it does:** Collates the current cached Foods, Nutrition-Info, and recent consumption stats into a structured prompt, then calls out to a Mistral AI inference host.  
+- **Result:** Returns a concise, human-readable natural-language summary (e.g.  
+  > “Today you logged 5 Apples and 3 Bananas; overall you have 20 food items in your catalog—5 low-calorie, 10 moderate, 5 high-calorie…”).  
+- **Why:** Enables clients to get high-level insights without building AI logic into their own apps or overloading the main API with prompt orchestration.
 
-AI-Powered Summary
+---
 
-Endpoint: GET /api/summary
+### Health Check
 
-What it does: Collates the current cached Foods, Nutrition-Info, and recent consumption stats into a structured prompt, then calls out to a Mistral AI inference host.
+- **Endpoint:** `GET /api/health` simply returns:
+  ```json
+  { "status": "up" }
 
-Result: Returns a concise, human-readable natural‐language summary (“Today you logged 5 Apples and 3 Bananas; overall you have 20 food items in your catalog—5 low-calorie, 10 moderate, 5 high-calorie…”).
-
-Why: Enables clients to get high-level insights without building AI logic into their own apps or overloading the main API with prompt orchestration.
-
-Health Check
-
-Endpoint: GET /api/health simply returns { "status": "up" }, so orchestrators or load-balancers can verify liveness.
-
-Configuration & Deployment
 
 All core URLs (Supra API endpoints, Mistral host), port number, and cache interval are controlled via environment variables—making it easy to deploy in different environments or point at mock services for testing.
 
 The service is just a single Python script (service.py) with Flask and APScheduler, so it can be run via python service.py, flask run, or under any WSGI server (e.g. Gunicorn).
 
-In summary, the Auxiliary Service acts as a performant, resilient façade in front of the Supra Main API—offloading caching, recording usage, and generating AI summaries. Clients benefit from faster responses and richer insights, while the main API remains focused strictly on core CRUD operations.
+In summary, the Auxiliary Service acts as a performant, resilient facade in front of the Supra API—offloading caching, recording usage, and generating AI summaries. Clients benefit from faster responses and richer insights, while the main API remains focused strictly on core CRUD operations.
 
 ---
 
