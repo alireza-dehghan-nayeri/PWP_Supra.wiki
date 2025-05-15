@@ -58,6 +58,15 @@ Currently, the client is a command line-based application that has been develope
 The codebase includes individual converters for category, food, ingredient, nutritional_info, and recipe. To reduce boilerplate, consider creating a generic converter utility or using a schema library (e.g., Marshmallow) to handle these mappings more uniformly.
 Embed the OpenAPI and Mason documentation directly alongside the codebase using connexion decorators or inline docstrings so that updates to endpoints and schemas automatically update their documentation. This approach will eliminate drift between code and docs, streamline maintenance, and ensure long-term consistency.
 
+Name: Alireza Dehghan Nayeri
+
+One of the main areas I would focus on to improve our RESTful API is the overall architecture and code maintainability. Since I was new to web development at the beginning of this course, we initially implemented the API by closely following the instructions without fully exploring alternative methods. However, as I’ve gained more understanding, it’s clear that the way we structure our API has a significant impact on how scalable and maintainable it becomes.
+
+To improve this, I would start by researching and comparing different architectural patterns, such as layered architecture, hexagonal architecture, or even a domain-driven design (DDD) approach. Each of these has different strengths depending on the nature of the project. For example, in our project, where domain logic might grow over time, DDD could help us separate business rules from infrastructure code, leading to better separation of concerns and easier testing.
+
+Another critical improvement involves the hypermedia controls in our API. We currently use a MASON builder helper class to generate hypermedia responses. However, the way we handle these controls is fragmented, some logic lives in the model’s serialize function while other parts reside in the resource classes. This inconsistency could cause problems when changes are needed, especially if we want to reuse or refactor this logic.
+
+To address this, I would refactor the API to centralize hypermedia control logic in one place, possibly in the helper or a dedicated builder layer. This would reduce duplication, make the controls easier to update, and allow for a clearer mapping between the business logic and the way it’s exposed through hypermedia.
 
 ---
 
