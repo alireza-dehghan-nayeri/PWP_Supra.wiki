@@ -420,6 +420,10 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 Currently, our API **does not use authentication**, meaning **all endpoints are publicly accessible**.
 
+The app is designed as a backend service intended to be consumed by external clients or front-end applications, which may handle authentication separately. This separation of concerns promotes modularity and allows flexibility in integrating with various identity providers.
+
+While authentication is not currently implemented, the project structure supports easy integration of security mechanisms in the future (e.g., via Flask-Login, Flask-JWT-Extended, or OAuth extensions). 
+
 ---
 
 ## 📌 AI Disclaimer
