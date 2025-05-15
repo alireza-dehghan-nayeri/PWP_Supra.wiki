@@ -100,7 +100,7 @@ Name: Santosh Rokaya
 
 We mixed pure numbers (like /api/food/123) and readable names (like /api/recipe/Pizza-Margherita) in our URLs, which made it hard to remember which to use. It would have been better if we picked one consistent ID format for all routes (either simple numbers or UUIDs) and use names only in response bodies or the front-end display. We structured resource classes (e.g., Food, Ingredient, Recipe) without introducing overly fine-grained endpoints. This helped keep the API surface manageable. In future we will continue assessing whether new resources are truly necessary or if query parameters can suffice. It would have been better if we created a mobile application with Google Sign-In feature to provide seamless user onboarding and enable subscription based premium features. I think more meetings, discussions and presentations of work within the group would have helped us to deliver a better project.
 
-
+---
 Name: Alireza Dehghan Nayeri
 
 If I were to start this project again after completing the course, the first thing I would approach differently is how we structured and divided tasks within the team. While we got off to a strong start and made noticeable progress early on, our lack of web development knowledge at the time led to several issues with time management and task distribution. We often underestimated the complexity of certain parts of the system, which caused delays and required significant rework.
@@ -111,6 +111,16 @@ One specific decision I would reconsider is the creation of a generic resource m
 
 If I were to restart the project now, I would delay building such abstractions until the core logic was stable. This would prevent us from premature generalization and reduce time lost in debugging and restructuring.
 
+---
+Name: Fatemeh Soufian Khakestar
+
+If I had the chance to restart this project after completing the course, the first major change I would make is to our approach to writing tests. Initially, due to limited understanding, we wrote tests that were tightly coupled with specific implementations. This caused a lot of issues later in the project—especially when we refactored code or added new features like hypermedia support. We found ourselves constantly updating or rewriting existing tests to reflect changes in the internal logic.
+
+Instead, I would now focus on writing decoupled, behavior-driven tests, where the emphasis is on the expected outcomes rather than internal workings. This would involve testing public interfaces and business logic in isolation and using smaller unit tests to cover individual branches and edge cases. For example, instead of writing one large test for a PUT method in a resource, I would break it into multiple smaller tests, each verifying specific conditions like validation, successful updates, and failure scenarios.
+
+Another area I would approach very differently is documentation and onboarding. As the codebase grew and features were added, our README and setup instructions quickly became outdated. This made it frustrating to resume work after a break, as even simple tasks required retracing old steps. If starting over, I would make it a habit to continuously update the README and include clear setup instructions, environment details, and examples for using the API. This not only improves developer efficiency but also makes collaboration smoother.
+
+Lastly, I would improve our use of version control and project management tools. Throughout the project, we often created branches and started coding immediately without first discussing task priorities or tracking progress. This led to frequent merge conflicts and duplicated efforts. If we had used GitHub issues properly—logging tasks, assigning responsibilities, and prioritizing work—we could have avoided these inefficiencies. A structured workflow using issues and pull requests would help align the team, reduce conflicts, and enable us to track progress more transparently.
 
 ---
 
