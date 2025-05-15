@@ -219,7 +219,7 @@ Why:
 - Why: Enables clients to get high-level insights without building AI logic into their own apps or overloading the main API with prompt orchestration.
 
 
-# Health Check
+#### Health Check
 
 
 - Endpoint: `GET /api/health` simply returns:
