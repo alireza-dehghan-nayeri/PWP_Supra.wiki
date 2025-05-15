@@ -186,6 +186,7 @@ Name: Santosh Rokaya
 
 Example-project releases aligned with each milestone would clarify expected deliverables and reduce ambiguity when integrating hypermedia patterns, and while exercises on RabbitMQ and AI summary proved valuable, they sometimes stretched relevance from the core API-client integration - aligning auxiliary tasks more closely with project goals could optimize learning. Maintaining OpenAPI specs, Mason profiles, and client help text across multiple files felt repetitive, so introducing code-based documentation generation tools (e.g., Swagger UI via annotations) might lower that burden. Although the course encourages testing, more guidance on structuring tests for auxiliary services and background jobs would help students apply Test Driven Development across all components, and additional lectures or exercise sessions would further reinforce these concepts.
 
+---
 Name: Alireza Dehghan Nayeri
 
 Firstly, I want to emphasize that this course was one of the most valuable and insightful learning experiences I’ve had so far. The depth of knowledge I gained was far greater than in any previous course. The combination of theoretical explanation and hands-on project work made the learning feel both practical and relevant.
@@ -193,6 +194,17 @@ Firstly, I want to emphasize that this course was one of the most valuable and i
 That said, there are a few areas where the course could be improved. One of the biggest challenges we faced was during the deployment exercises, particularly due to limited access to the VM resources. We had to wait in queues, which slowed our progress. Additionally, the need to manually contact course staff to request keys created communication issues within our team. In one instance, a team member had already contacted the course staff without informing the rest of us, which led to confusion and delay. I believe this could be improved by automating the provisioning of access keys through Lovelace, so that each team can independently retrieve what they need without relying on staff availability.
 
 Another area for improvement is the extra exercises. While they are a great idea in theory, the volume of additional work felt overwhelming. I found it discouraging to even begin them, as it felt like a significant time commitment. If the scope of extra exercises was more manageable, I would have been more motivated to complete them, especially if they were broken down into smaller, optional mini-tasks.
+
+---
+Name: Fatemeh Soufian Khakestar
+
+I also found this course incredibly rewarding. It provided practical, real-world skills that I had not encountered in previous coursework, especially in relation to REST principles, Docker deployment, and integration patterns like RabbitMQ. One of the aspects I truly appreciated was how specific and detailed the assessment criteria in Lovelace were. While meeting all of them was sometimes tough, they pushed us to refine our implementation and understand the "why" behind every design decision. I strongly believe this part of the course should not be changed.
+
+However, I think the learning materials could be made more accessible. The sample code shown in Lovelace exercises was useful, but often reused across different contexts. It would be far more effective to have a well-documented GitHub repository with the same examples, organized in branches or folders corresponding to different exercises. This structure would allow students to browse, clone, and experiment with the code more easily, enhancing the self-paced learning experience.
+
+Another improvement I would suggest is the addition of content related to streaming data and modern AI use cases, such as integrating LLMs or building chatbot functionality. These topics are becoming increasingly relevant in industry, and having even a brief introduction on how they relate to web service architecture would give students a forward-looking perspective.
+
+Finally, setting up the development environment for deployment was a bit more manual than expected. Detailed guidance on configuring IDEs (like VS Code) for SSH development, including debugging and file syncing directly on VMs, would have been extremely helpful. Including a setup guide or even a video tutorial on this topic could save students a lot of time and frustration.
 
 ---
 
