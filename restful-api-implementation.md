@@ -432,9 +432,16 @@ Additionally, we have used some reference from: [PWP_CrustyCrabs GitHub reposito
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|Food & Category API Resource + Converters|Alireza Dehghan Nayeri|4h| 
-|Ingredient & Nutrition Info API Resource + Converters|Fatemeh Soufian Khkestar|4h| 
-|Recipe API Resource + API Tests + Utils + Wiki|Ailyah Christopher|5h| 
-|API Caching + Wiki + PyLinting + Structuring Code|Santosh Rokaya|4.5h| 
-
-
+|Food & Category API Resource |Alireza Dehghan Nayeri|2.5h| 
+|Converters for Food & Category |Alireza Dehghan Nayeri|1.5h| 
+|Ingredient API Resource |Fatemeh Soufian Khkestar|2h| 
+|Nutrition Info API Resource |Fatemeh Soufian Khkestar|1h| 
+|Converters for Ingredient & Nutrition Info |Fatemeh Soufian Khkestar|1h| 
+|Recipe API Resource |Ailyah Christopher|2.5h| 
+|API Tests for Recipe |Ailyah Christopher|1.5h| 
+|Utils for Recipe API |Ailyah Christopher|0.5h| 
+|Wiki Documentation for Recipe |Ailyah Christopher|0.5h| 
+|API Caching |Santosh Rokaya|2h| 
+|Wiki Documentation |Santosh Rokaya|0.5h| 
+|PyLinting |Santosh Rokaya|1h| 
+|Code Structuring |Santosh Rokaya|1h| 
