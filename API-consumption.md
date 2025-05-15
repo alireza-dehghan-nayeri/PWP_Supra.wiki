@@ -202,7 +202,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-![Communication Diagram](https://github.com/user-attachments/assets/705622a3-0c77-4ac1-ba5c-6a51d7446118)
+![Communication Diagram](https://github.com/user-attachments/assets/10c3b427-0ea4-4708-a5e1-eca3bac12772)
 
 ---
 ## Auxiliary service implementation
