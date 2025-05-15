@@ -75,9 +75,10 @@ Discuss in this section the things that you would have done differently if you s
 </details>
 
 ---
+Name: Santosh Rokaya
 
+We mixed pure numbers (like /api/food/123) and readable names (like /api/recipe/Pizza-Margherita) in our URLs, which made it hard to remember which to use. It would have been better if we picked one consistent ID format for all routes (either simple numbers or UUIDs) and use names only in response bodies or the front-end display. We structured resource classes (e.g., Food, Ingredient, Recipe) without introducing overly fine-grained endpoints. This helped keep the API surface manageable. In future we will continue assessing whether new resources are truly necessary or if query parameters can suffice. It would have been better if we created a mobile application with Google Sign-In feature to provide seamless user onboarding and enable subscription based premium features. I think more meetings, discussions and presentations of work within the group would have helped us to deliver a better project.
 
-:pencil2: *Write here your text*
 ---
 
 
@@ -96,8 +97,8 @@ Comment where you encountered the main difficulties while doing your project wor
 </details>
 
 ---
-
-:pencil2: *Write here your text*
+Name: Santosh Rokaya
+Merging the complexity of our hand-rolled converters mapping SQLAlchemy models to JSON with the project’s directory structure (supra/, docs/, static/profiles/) demanded a steep learning curve, and building many-to-many relationships (e.g., recipe–ingredient) and their converters in SQLAlchemy proved particularly challenging. Similarly, working with Mason controls, link-relations, and static Mason profiles under static/profiles/ felt exotic initially, and ensuring that every endpoint exposed the correct hypermedia actions involved considerable trial and error and sometimes led to mismatches between the API and client expectations. Meanwhile, inconsistent error responses-some JSON, some plain text-across core API and auxiliary endpoints highlighted the need for a unified error schema defined and enforced early to streamline both server implementation and client parsing.
 
 ---
 
@@ -116,8 +117,10 @@ Make sincere comments about the course. How this course could be improved? What 
 </details>
 
 ---
+Name: Santosh Rokaya
 
-:pencil2: *Write here your text*
+Example-project releases aligned with each milestone would clarify expected deliverables and reduce ambiguity when integrating hypermedia patterns, and while exercises on RabbitMQ and AI summary proved valuable, they sometimes stretched relevance from the core API-client integration - aligning auxiliary tasks more closely with project goals could optimize learning. Maintaining OpenAPI specs, Mason profiles, and client help text across multiple files felt repetitive, so introducing code-based documentation generation tools (e.g., Swagger UI via annotations) might lower that burden. Although the course encourages testing, more guidance on structuring tests for auxiliary services and background jobs would help students apply Test Driven Development across all components, and additional lectures or exercise sessions would further reinforce these concepts.
+
 ---
 
 ## Resources allocation
