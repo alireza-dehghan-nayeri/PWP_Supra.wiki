@@ -58,6 +58,7 @@ Currently, the client is a command line-based application that has been develope
 The codebase includes individual converters for category, food, ingredient, nutritional_info, and recipe. To reduce boilerplate, consider creating a generic converter utility or using a schema library (e.g., Marshmallow) to handle these mappings more uniformly.
 Embed the OpenAPI and Mason documentation directly alongside the codebase using connexion decorators or inline docstrings so that updates to endpoints and schemas automatically update their documentation. This approach will eliminate drift between code and docs, streamline maintenance, and ensure long-term consistency.
 
+---
 Name: Alireza Dehghan Nayeri
 
 One of the main areas I would focus on to improve our RESTful API is the overall architecture and code maintainability. Since I was new to web development at the beginning of this course, we initially implemented the API by closely following the instructions without fully exploring alternative methods. However, as I’ve gained more understanding, it’s clear that the way we structure our API has a significant impact on how scalable and maintainable it becomes.
@@ -67,6 +68,17 @@ To improve this, I would start by researching and comparing different architectu
 Another critical improvement involves the hypermedia controls in our API. We currently use a MASON builder helper class to generate hypermedia responses. However, the way we handle these controls is fragmented, some logic lives in the model’s serialize function while other parts reside in the resource classes. This inconsistency could cause problems when changes are needed, especially if we want to reuse or refactor this logic.
 
 To address this, I would refactor the API to centralize hypermedia control logic in one place, possibly in the helper or a dedicated builder layer. This would reduce duplication, make the controls easier to update, and allow for a clearer mapping between the business logic and the way it’s exposed through hypermedia.
+
+---
+Name: Fatemeh Soufian Khakestar
+
+To further improve the RESTful API, I would address the error handling mechanism. Right now, the error handling logic is scattered across different resource classes, especially in collection and item resources that share similar methods. This not only leads to repeated code but also makes the system harder to maintain and extend.
+
+A better approach would be to move the error handling into a dedicated, reusable error handler class. This class could standardize the way we return error responses—ensuring consistent formats, HTTP status codes, and messages across all endpoints. This improvement would also make it easier to manage different error types (e.g., validation errors, authentication failures, not found errors) in one central place. In the long term, it would help us deliver a more professional and predictable API interface for consumers.
+
+Another improvement would be to implement asynchronous communication where appropriate, using tools like RabbitMQ. During the course, we were introduced to message queues, and I found the concept very useful—especially in scenarios where services need to communicate or perform background tasks. For example, if our API had to interact with a third-party service (e.g., for payment processing or notifications), using RabbitMQ would allow us to handle that communication asynchronously and reliably, improving both performance and fault tolerance.
+
+Finally, I would apply the deployment techniques we learned—particularly Docker on virtual machines—to containerize and deploy the API. Doing so would improve the portability of our application, make environment setup easier, and ensure consistency between development and production environments. By combining this with continuous integration and delivery (CI/CD) practices, we could have a more efficient development lifecycle and faster feedback loops.
 
 ---
 
