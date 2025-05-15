@@ -98,6 +98,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 Name: Santosh Rokaya
+
 Merging the complexity of our hand-rolled converters mapping SQLAlchemy models to JSON with the project’s directory structure (supra/, docs/, static/profiles/) demanded a steep learning curve, and building many-to-many relationships (e.g., recipe–ingredient) and their converters in SQLAlchemy proved particularly challenging. Similarly, working with Mason controls, link-relations, and static Mason profiles under static/profiles/ felt exotic initially, and ensuring that every endpoint exposed the correct hypermedia actions involved considerable trial and error and sometimes led to mismatches between the API and client expectations. Meanwhile, inconsistent error responses-some JSON, some plain text-across core API and auxiliary endpoints highlighted the need for a unified error schema defined and enforced early to streamline both server implementation and client parsing.
 
 ---
