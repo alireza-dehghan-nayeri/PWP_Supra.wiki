@@ -54,9 +54,7 @@ Explain how you would improve your RESTful API and your client application. Try 
 ---
 Name: Santosh Rokaya
 
-Currently, the client is a command line-based application that has been developed to demonstrate the functionalities. In would be better to create a GUI-based mobile application with GUI and deploy over some cloud service like Google Firebase.
-The codebase includes individual converters for category, food, ingredient, nutritional_info, and recipe. To reduce boilerplate, consider creating a generic converter utility or using a schema library (e.g., Marshmallow) to handle these mappings more uniformly.
-Embed the OpenAPI and Mason documentation directly alongside the codebase using connexion decorators or inline docstrings so that updates to endpoints and schemas automatically update their documentation. This approach will eliminate drift between code and docs, streamline maintenance, and ensure long-term consistency.
+Future work on the project can significantly enhance both functionality and maintainability. Currently, the client is a command-line tool; developing a GUI-based mobile application with support for Google Sign-In and deployment on a cloud platform like Google Firebase would greatly improve user experience and scalability. To reduce boilerplate, the hand-written converters for resources such as Food, Recipe, and Ingredient could be replaced with a generic converter utility or a schema library like Marshmallow. API documentation should be embedded directly in the code using OpenAPI-compatible tools such as connexion decorators or Flasgger to ensure consistency and ease of maintenance. Standardizing error responses across all endpoints using a unified JSON schema would improve client-side error handling. Additionally, implementing role-based access control (RBAC) would provide better security for multi-user interactions, and adding a lightweight analytics dashboard could deliver insights into user behavior. Finally, integrating continuous integration and deployment (CI/CD) pipelines would streamline development and enable automated testing and deployment.
 
 ---
 Name: Alireza Dehghan Nayeri
@@ -98,7 +96,7 @@ Discuss in this section the things that you would have done differently if you s
 ---
 Name: Santosh Rokaya
 
-We mixed pure numbers (/api/food/123) and readable names (/api/recipe/Pizza-Margherita) in our URLs, which made it hard to remember which to use. It would have been better if we picked one consistent ID format for all routes (either simple numbers or UUIDs) and use names only in response bodies or the front-end display. We structured resource classes (e.g., Food, Ingredient, Recipe) without introducing overly fine-grained endpoints. This helped keep the API surface manageable. In future we will continue assessing whether new resources are truly necessary or if query parameters can suffice. It would have been better if we created a mobile application with Google Sign-In feature to provide seamless user onboarding and enable subscription based premium features. I think more meetings, discussions and presentations of work within the group would have helped us to deliver a better project.
+One of the key takeaways from this project was the inconsistency in our URL design. We mixed numeric IDs (e.g., /api/food/123) with readable names (e.g., /api/recipe/Pizza-Margherita), which made it difficult to remember which format to use for each endpoint. A more consistent approach using either numeric IDs or UUIDs across all routes would have improved clarity, while keeping human-readable names in the response bodies or front-end display. On a positive note, our decision to structure the API around core resource classes like Food, Ingredient, and Recipe without over-fragmenting the endpoints helped keep the API surface clean and manageable. In future projects, we plan to continue evaluating whether new resources are truly necessary, or whether query parameters can be used to extend existing ones. One area we regret not exploring was the development of a mobile application with Google Sign-In integration, which could have streamlined user onboarding and enabled features like subscription-based access. Additionally, we recognized the need for stronger team communication more regular meetings, collaborative discussions, and intermediate presentations would likely have improved alignment and overall project quality. This project reinforced the value of consistency in API design, thoughtful feature planning, and effective team collaboration.
 
 ---
 Name: Alireza Dehghan Nayeri
@@ -142,7 +140,15 @@ Comment where you encountered the main difficulties while doing your project wor
 ---
 Name: Santosh Rokaya
 
-Merging the complexity of our hand-rolled converters mapping SQLAlchemy models to JSON with the project’s directory structure (supra/, docs/, static/profiles/) demanded a steep learning curve, and building many-to-many relationships (e.g., recipe–ingredient) and their converters in SQLAlchemy proved particularly challenging. Similarly, working with Mason controls, link-relations, and static Mason profiles under static/profiles/ felt exotic initially, and ensuring that every endpoint exposed the correct hypermedia actions involved considerable trial and error and sometimes led to mismatches between the API and client expectations. Meanwhile, inconsistent error responses-some JSON, some plain text-across core API and auxiliary endpoints highlighted the need for a unified error schema defined and enforced early to streamline both server implementation and client parsing.
+This project highlighted several key technical and architectural challenges. The use of custom URL converters for resources like Food, Recipe, and Category allowed flexible routing but introduced significant complexity. Maintaining these converters added overhead and increased the learning curve, suggesting that a simpler and more consistent approach such as using numeric IDs or UUIDs would have improved maintainability.
+
+Working with SQLAlchemy's many-to-many relationships, especially between Recipe and Ingredient, also proved challenging. It required a solid grasp of SQLAlchemy's relationship mechanics and thoughtful model design, particularly when it came to serialization for API responses.
+
+Our implementation of Mason hypermedia controls was an ambitious choice. While it offered powerful tools for building RESTful interactions, embedding link-relations and control objects correctly across endpoints involved a lot of trial and error. This sometimes led to mismatches between the API's behavior and client-side expectations.
+
+We also encountered inconsistencies in error handling - some endpoints returned JSON errors; others plain text - especially between the core API and the auxiliary service. This underlined the need for a clearly defined and unified error-handling strategy from the beginning.
+
+Overall, the experience reinforced the value of keeping APIs consistent, architectures simple, and technical standards aligned early in the development process.
 
 ---
 Name: Alireza Dehghan Nayeri
