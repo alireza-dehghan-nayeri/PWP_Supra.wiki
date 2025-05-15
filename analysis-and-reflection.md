@@ -52,10 +52,12 @@ Explain how you would improve your RESTful API and your client application. Try 
 </details>
 
 ---
+Name: Santosh Rokaya
 
+Currently, the client is a command line-based application that has been developed to demonstrate the functionalities. In would be better to create a GUI-based mobile application with GUI and deploy over some cloud service like Google Firebase.
+The codebase includes individual converters for category, food, ingredient, nutritional_info, and recipe. To reduce boilerplate, consider creating a generic converter utility or using a schema library (e.g., Marshmallow) to handle these mappings more uniformly.
+Embed the OpenAPI and Mason documentation directly alongside the codebase using connexion decorators or inline docstrings so that updates to endpoints and schemas automatically update their documentation. This approach will eliminate drift between code and docs, streamline maintenance, and ensure long-term consistency.
 
-
-:pencil2: *Write here your text*
 
 ---
 
