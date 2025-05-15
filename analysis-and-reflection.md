@@ -144,6 +144,16 @@ Name: Santosh Rokaya
 
 Merging the complexity of our hand-rolled converters mapping SQLAlchemy models to JSON with the project’s directory structure (supra/, docs/, static/profiles/) demanded a steep learning curve, and building many-to-many relationships (e.g., recipe–ingredient) and their converters in SQLAlchemy proved particularly challenging. Similarly, working with Mason controls, link-relations, and static Mason profiles under static/profiles/ felt exotic initially, and ensuring that every endpoint exposed the correct hypermedia actions involved considerable trial and error and sometimes led to mismatches between the API and client expectations. Meanwhile, inconsistent error responses-some JSON, some plain text-across core API and auxiliary endpoints highlighted the need for a unified error schema defined and enforced early to streamline both server implementation and client parsing.
 
+Name: Alireza Dehghan Nayeri
+
+As I mentioned in the previous section, the main difficulties I encountered were largely due to my limited knowledge at the beginning of the course. The early part of the project, especially the initial development of API endpoints and basic resource classes, was the easiest for me. At that stage, I could closely follow the step-by-step instructions provided in the exercises, which gave me a clear path to follow and didn't require deep architectural decisions.
+
+However, the most difficult part for me was definitely time management and task division. Even though the course spanned several months, I underestimated how much time would be needed—not just to learn the material, but to fully understand and apply it. As we progressed and the tasks became more complex, it became harder to balance learning with implementation. If I had more experience at the start, I believe I could have planned my workload more realistically and contributed more efficiently to the team effort.
+
+Another significant challenge was the hypermedia implementation, particularly the designing of the control map diagram. Understanding the concept of hypermedia, especially through the provided material in Lovelace, was very difficult for me. While the explanation focused heavily on an example project (MusicMeta), it didn’t directly translate to our project, which made it harder to apply. I had to spend a great deal of time re-reading the documentation and trying to understand how the concept of hypermedia controls could apply to our unique set of resources. Creating a coherent diagram that connected all the endpoints with proper controls was a long and mentally demanding task.
+
+
+
 ---
 
 ## Comments about the course
