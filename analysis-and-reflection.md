@@ -144,6 +144,7 @@ Name: Santosh Rokaya
 
 Merging the complexity of our hand-rolled converters mapping SQLAlchemy models to JSON with the project’s directory structure (supra/, docs/, static/profiles/) demanded a steep learning curve, and building many-to-many relationships (e.g., recipe–ingredient) and their converters in SQLAlchemy proved particularly challenging. Similarly, working with Mason controls, link-relations, and static Mason profiles under static/profiles/ felt exotic initially, and ensuring that every endpoint exposed the correct hypermedia actions involved considerable trial and error and sometimes led to mismatches between the API and client expectations. Meanwhile, inconsistent error responses-some JSON, some plain text-across core API and auxiliary endpoints highlighted the need for a unified error schema defined and enforced early to streamline both server implementation and client parsing.
 
+---
 Name: Alireza Dehghan Nayeri
 
 As I mentioned in the previous section, the main difficulties I encountered were largely due to my limited knowledge at the beginning of the course. The early part of the project, especially the initial development of API endpoints and basic resource classes, was the easiest for me. At that stage, I could closely follow the step-by-step instructions provided in the exercises, which gave me a clear path to follow and didn't require deep architectural decisions.
@@ -152,6 +153,16 @@ However, the most difficult part for me was definitely time management and task 
 
 Another significant challenge was the hypermedia implementation, particularly the designing of the control map diagram. Understanding the concept of hypermedia, especially through the provided material in Lovelace, was very difficult for me. While the explanation focused heavily on an example project (MusicMeta), it didn’t directly translate to our project, which made it harder to apply. I had to spend a great deal of time re-reading the documentation and trying to understand how the concept of hypermedia controls could apply to our unique set of resources. Creating a coherent diagram that connected all the endpoints with proper controls was a long and mentally demanding task.
 
+---
+Name: Fatemeh Soufian Khakestar
+
+For me, one of the most challenging aspects of the project was writing and maintaining the test cases. At first, test writing seemed straightforward. However, as the project evolved—especially after integrating hypermedia features—we had to revisit and revise many of the existing tests. Since we had written over 100 test cases, the process of updating them became time-consuming and repetitive. In hindsight, we should have abstracted or reused error-related test logic for similar resources, as many of the error scenarios were nearly identical. This would have saved time and made the test suite easier to maintain.
+
+The easiest part of the project, in contrast, was working with the initial data models and simple resource methods like GET and POST. These followed a consistent structure and were well-explained in the exercises, which made it easy to implement them without confusion. At that stage, we could progress quickly because we were not yet dealing with more advanced features like hypermedia or asynchronous messaging.
+
+Despite the difficulties, I found the project to be an excellent learning experience. One reason for this was the strict assessment criteria outlined in Lovelace. These criteria were very specific, and while it was challenging to meet them, it pushed us to continuously revise and refine our implementation. Even when the revisions were frustrating, they led to deeper learning and a stronger understanding of RESTful design principles.
+
+Overall, while certain parts of the project were more demanding than expected, the experience of working through those challenges has significantly improved my skills and confidence in web development.
 
 
 ---
